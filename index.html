@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EKU 니트 산출 계산기 | All That Knitting</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #0B0B0C; }
+  * { box-sizing: border-box; }
+  input, select, button { font-family: inherit; }
+  input:focus, select:focus { outline: 1px solid #C9A86A; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<script type="text/babel">
+const { useState, useMemo } = React;
+
+// ---- EKU 팔레트 ----
+const C = {
+  bg: "#0B0B0C", card: "#161617", cardBorder: "#2A2A2C",
+  cream: "#EDE7DA", muted: "#9A958A",
+  gold: "#C9A86A", goldDim: "#8C7A52",
+  red: "#9C3B3B", redDim: "#6B2A2A", danger: "#B5605A",
+};
+
+// ============================================================
+// ✏️ 왕비님이 직접 편집하실 부분 — 여기 안의 글자만 바꾸시면 됩니다.
+// ============================================================
+const CLASS_ROOM_URL = "https://allthatknitting.co.kr/"; // 클래스 룸 페이지 주소로 교체하세요
+const CLASS_INVITE_LINES = [
+  "이 숫자는 계단식입니다. 가위로 자른 듯한 자유로운 곡선을 원하신다면 — 분해 3기법으로 들어오세요.",
+  "여기까지는 누구나 갈 수 있는 길입니다. 선을 내 뜻대로 다루고 싶다면, 클래스로 오세요.",
+  "계단식 산출은 출발점일 뿐입니다. 선을 자유자재로 다루는 법은 분해 3기법 수업에서 만나요.",
+  "이 지구상의 모든 디자인을 만들고 싶다면 — 모두, 공부하러 들어오세요.",
+];
+// ============================================================
+
+const sans = "ui-sans-serif, system-ui";
+const inputStyle = { background: "#0F0F10", border: `1px solid ${C.cardBorder}`, color: C.cream, borderRadius: 8, padding: "8px 10px", fontSize: 14, width: "100%", outline: "none" };
+const labelStyle = { color: C.muted, fontSize: 11, letterSpacing: "0.06em", textTransform: "uppercase" };
+const cardStyle = { background: C.card, border: `1px solid ${C.cardBorder}`, borderRadius: 14, padding: 18 };
+
+// ---- 아이콘 (인라인 SVG, 외부 라이브러리 없음) ----
+const Icon = {
+  Ruler: ({ color = C.gold, size = 15 }) => (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2">
+      <rect x="3" y="9" width="18" height="6" rx="1"/><line x1="7" y1="9" x2="7" y2="12"/><line x1="11" y1="9" x2="11" y2="12"/><line x1="15" y1="9" x2="15" y2="12"/>
+    </svg>
+  ),
+  Trend: ({ color = C.red, size = 15 }) => (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2">
+      <polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/>
+    </svg>
+  ),
+  Branch: ({ color = C.red, size = 15 }) => (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2">
+      <line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/>
+    </svg>
+  ),
+  Plus: ({ color = C.gold, size = 13 }) => (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+  ),
+  Trash: ({ color = C.danger, size = 16 }) => (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+  ),
+  Info: ({ color = C.redDim, size = 14 }) => (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+  ),
+};
+
+function VLoopRow({ count = 13, opacity = 0.18, color = C.gold }) {
+  const w = 36;
+  return (
+    <svg width="100%" height="20" viewBox={`0 0 ${w * count} 28`} preserveAspectRatio="none" style={{ display: "block" }}>
+      {Array.from({ length: count }).map((_, i) => (
+        <path key={i} d={`M ${i*w+2} 26 L ${i*w+w/2} 4 L ${i*w+w-2} 26`} fill="none" stroke={color} strokeWidth="1.4" opacity={opacity} />
+      ))}
+    </svg>
+  );
+}
+
+let uid = 100;
+const newPart = (label, axis, targetCm, repeat = 1) => ({ id: uid++, label, axis, targetCm, repeat });
+
+function KnitCalculatorSuite() {
+  const [tab, setTab] = useState("basic");
+
+  const [swatchSize, setSwatchSize] = useState(10);
+  const [gaugeStitches, setGaugeStitches] = useState(20);
+  const [gaugeRows, setGaugeRows] = useState(28);
+  const stPerCm = gaugeStitches / swatchSize;
+  const rowPerCm = gaugeRows / swatchSize;
+
+  const [parts, setParts] = useState([
+    newPart("가슴둘레", "width", 100, 1),
+    newPart("기장", "length", 55, 1),
+  ]);
+  const results = useMemo(() => parts.map((p) => {
+    const perCm = p.axis === "width" ? stPerCm : rowPerCm;
+    const raw = p.targetCm * perCm;
+    const rep = Math.max(1, Number(p.repeat) || 1);
+    const rounded = Math.round(raw / rep) * rep;
+    return { ...p, raw, rounded };
+  }), [parts, stPerCm, rowPerCm]);
+  const updatePart = (id, field, value) => setParts((ps) => ps.map((p) => (p.id === id ? { ...p, [field]: value } : p)));
+  const removePart = (id) => setParts((ps) => ps.filter((p) => p.id !== id));
+  const addPart = () => setParts((ps) => [...ps, newPart("새 부위", "width", 20, 1)]);
+
+  const [startSt, setStartSt] = useState(120);
+  const [endSt, setEndSt] = useState(96);
+  const [overRows, setOverRows] = useState(20);
+  const distribute = useMemo(() => {
+    const changes = Math.abs(startSt - endSt);
+    const rows = Math.max(1, Number(overRows) || 1);
+    if (changes === 0) return null;
+    const base = Math.floor(rows / changes);
+    const extra = rows % changes;
+    return { changes, rows, base, extra, longCount: extra, shortCount: changes - extra, isIncrease: endSt > startSt };
+  }, [startSt, endSt, overRows]);
+
+  const [diagWidthCm, setDiagWidthCm] = useState(12);
+  const [diagHeightCm, setDiagHeightCm] = useState(3);
+  const diagonal = useMemo(() => {
+    const totalSt = diagWidthCm * stPerCm;
+    let totalRows = diagHeightCm * rowPerCm;
+    totalRows = Math.round(totalRows / 2) * 2;
+    const turns = Math.max(1, totalRows / 2);
+    const segments = turns + 1;
+    return { totalSt, totalRows, turns, segments, stPerSegment: totalSt / segments };
+  }, [diagWidthCm, diagHeightCm, stPerCm, rowPerCm]);
+
+  const TabBtn = ({ id, IconComp, label, accent }) => (
+    <button onClick={() => setTab(id)} style={{
+      flex: 1, background: tab === id ? "#1B1B1D" : "none",
+      border: `1px solid ${tab === id ? accent : C.cardBorder}`, borderRadius: 10, padding: "10px 6px",
+      color: tab === id ? accent : C.muted, fontSize: 12, display: "flex", flexDirection: "column",
+      alignItems: "center", gap: 4, cursor: "pointer",
+    }}>
+      <IconComp color={tab === id ? accent : C.muted} />
+      {label}
+    </button>
+  );
+
+  return (
+    <div style={{ background: C.bg, color: C.cream, minHeight: "100vh", fontFamily: "'Noto Serif KR', Georgia, 'Apple SD Gothic Neo', serif", padding: "28px 16px 40px" }}>
+      <div style={{ maxWidth: 480, margin: "0 auto" }}>
+        <div style={{ textAlign: "center", marginBottom: 14 }}>
+          <div style={{ ...labelStyle, color: C.gold, marginBottom: 6 }}>EKU · 나 니트야</div>
+          <h1 style={{ fontSize: 24, margin: 0, fontWeight: 600 }}>니트 산출 계산기</h1>
+          <p style={{ color: C.muted, fontSize: 13, marginTop: 6, fontFamily: sans }}>기본 산출 · 균등 증감 분배 · 사선·숏로우 처리</p>
+        </div>
+        <VLoopRow count={13} opacity={0.22} />
+
+        <div style={{ ...cardStyle, marginTop: 16 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 14 }}>
+            <Icon.Ruler /><span style={{ fontSize: 14, fontWeight: 600 }}>게이지 스와치</span>
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 10 }}>
+            <div><div style={labelStyle}>스와치(cm)</div><input style={inputStyle} type="number" value={swatchSize} onChange={(e) => setSwatchSize(Number(e.target.value) || 0)} /></div>
+            <div><div style={labelStyle}>스티치 수</div><input style={inputStyle} type="number" value={gaugeStitches} onChange={(e) => setGaugeStitches(Number(e.target.value) || 0)} /></div>
+            <div><div style={labelStyle}>단 수</div><input style={inputStyle} type="number" value={gaugeRows} onChange={(e) => setGaugeRows(Number(e.target.value) || 0)} /></div>
+          </div>
+          <div style={{ marginTop: 12, fontSize: 12, color: C.muted, fontFamily: sans }}>1cm당 {stPerCm.toFixed(2)}스티치 · {rowPerCm.toFixed(2)}단</div>
+        </div>
+
+        <div style={{ display: "flex", gap: 8, marginTop: 18, marginBottom: 18 }}>
+          <TabBtn id="basic" IconComp={Icon.Ruler} label="기본 산출" accent={C.gold} />
+          <TabBtn id="distribute" IconComp={Icon.Trend} label="균등 증감" accent={C.red} />
+          <TabBtn id="diagonal" IconComp={Icon.Branch} label="사선·숏로우" accent={C.red} />
+        </div>
+
+        {tab === "basic" && (
+          <React.Fragment>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 10 }}>
+              <span style={{ fontSize: 14, fontWeight: 600 }}>부위별 산출</span>
+              <button onClick={addPart} style={{ background: "none", border: `1px solid ${C.goldDim}`, color: C.gold, borderRadius: 8, padding: "5px 10px", fontSize: 12, display: "flex", alignItems: "center", gap: 4, cursor: "pointer" }}>
+                <Icon.Plus /> 부위 추가
+              </button>
+            </div>
+            {results.map((p) => (
+              <div key={p.id} style={{ ...cardStyle, padding: 14, marginBottom: 10 }}>
+                <div style={{ display: "flex", gap: 8, marginBottom: 10 }}>
+                  <input style={{ ...inputStyle, fontWeight: 600 }} value={p.label} onChange={(e) => updatePart(p.id, "label", e.target.value)} />
+                  <button onClick={() => removePart(p.id)} style={{ background: "none", border: "none", cursor: "pointer", padding: "0 4px" }}><Icon.Trash /></button>
+                </div>
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8 }}>
+                  <div><div style={labelStyle}>방향</div>
+                    <select style={inputStyle} value={p.axis} onChange={(e) => updatePart(p.id, "axis", e.target.value)}>
+                      <option value="width">가로(스티치)</option><option value="length">세로(단)</option>
+                    </select>
+                  </div>
+                  <div><div style={labelStyle}>목표(cm)</div><input style={inputStyle} type="number" value={p.targetCm} onChange={(e) => updatePart(p.id, "targetCm", Number(e.target.value) || 0)} /></div>
+                  <div><div style={labelStyle}>패턴 배수</div><input style={inputStyle} type="number" min={1} value={p.repeat} onChange={(e) => updatePart(p.id, "repeat", Number(e.target.value) || 1)} /></div>
+                </div>
+                <div style={{ marginTop: 12, paddingTop: 10, borderTop: `1px solid ${C.cardBorder}`, display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
+                  <span style={{ fontSize: 12, color: C.muted, fontFamily: sans }}>계산값 {p.raw.toFixed(1)}{p.axis === "width" ? "코" : "단"}</span>
+                  <span style={{ fontSize: 20, color: C.gold, fontWeight: 700 }}>{p.rounded}<span style={{ fontSize: 13, color: C.cream, fontWeight: 400, marginLeft: 4 }}>{p.axis === "width" ? "코" : "단"}</span></span>
+                </div>
+              </div>
+            ))}
+          </React.Fragment>
+        )}
+
+        {tab === "distribute" && (
+          <div style={cardStyle}>
+            <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 14, color: C.red }}>균등 증감 분배</div>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 10 }}>
+              <div><div style={labelStyle}>시작 코수</div><input style={inputStyle} type="number" value={startSt} onChange={(e) => setStartSt(Number(e.target.value) || 0)} /></div>
+              <div><div style={labelStyle}>목표 코수</div><input style={inputStyle} type="number" value={endSt} onChange={(e) => setEndSt(Number(e.target.value) || 0)} /></div>
+              <div><div style={labelStyle}>적용 단수</div><input style={inputStyle} type="number" value={overRows} onChange={(e) => setOverRows(Number(e.target.value) || 0)} /></div>
+            </div>
+            {distribute ? (
+              <React.Fragment>
+                <div style={{ marginTop: 16, paddingTop: 14, borderTop: `1px solid ${C.cardBorder}` }}>
+                  <div style={{ fontSize: 13, color: C.muted, marginBottom: 8, fontFamily: sans }}>{distribute.rows}단에 걸쳐 {distribute.isIncrease ? "증가" : "감소"} {distribute.changes}회</div>
+                  <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                    {distribute.shortCount > 0 && (
+                      <div style={{ display: "flex", justifyContent: "space-between", background: "#0F0F10", borderRadius: 8, padding: "10px 12px" }}>
+                        <span style={{ fontSize: 13, fontFamily: sans }}>매 {distribute.base}단마다</span><span style={{ color: C.red, fontWeight: 700 }}>{distribute.shortCount}회</span>
+                      </div>
+                    )}
+                    {distribute.longCount > 0 && (
+                      <div style={{ display: "flex", justifyContent: "space-between", background: "#0F0F10", borderRadius: 8, padding: "10px 12px" }}>
+                        <span style={{ fontSize: 13, fontFamily: sans }}>매 {distribute.base + 1}단마다</span><span style={{ color: C.red, fontWeight: 700 }}>{distribute.longCount}회</span>
+                      </div>
+                    )}
+                  </div>
+                </div>
+                <div style={{ marginTop: 14, fontSize: 12, color: C.muted, display: "flex", gap: 8, fontFamily: sans, lineHeight: 1.6 }}>
+                  <Icon.Info /><span>총 단수를 증감 횟수로 나눠 가장 균등한 두 간격(긴 간격/짧은 간격)으로 자동 배분합니다. 큰 간격부터 시작하는 것을 권장합니다.</span>
+                </div>
+              </React.Fragment>
+            ) : (
+              <div style={{ marginTop: 16, fontSize: 13, color: C.muted, fontFamily: sans }}>시작 코수와 목표 코수가 같습니다 — 증감이 필요 없어요.</div>
+            )}
+          </div>
+        )}
+
+        {tab === "diagonal" && (
+          <div style={cardStyle}>
+            <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 14, color: C.red }}>사선·숏로우 처리</div>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 16 }}>
+              <div><div style={labelStyle}>처리 폭 (cm)</div><input style={inputStyle} type="number" value={diagWidthCm} onChange={(e) => setDiagWidthCm(Number(e.target.value) || 0)} /></div>
+              <div><div style={labelStyle}>처리 높이 (cm)</div><input style={inputStyle} type="number" value={diagHeightCm} onChange={(e) => setDiagHeightCm(Number(e.target.value) || 0)} /></div>
+            </div>
+            <svg width="100%" height="90" viewBox="0 0 300 90" style={{ display: "block", marginBottom: 14 }}>
+              <line x1="10" y1="80" x2="290" y2="80" stroke={C.cardBorder} strokeWidth="1" />
+              <polyline points={Array.from({ length: diagonal.segments + 1 }).map((_, i) => {
+                const x = 10 + (280 / diagonal.segments) * i;
+                const y = 80 - (60 / diagonal.segments) * i;
+                return `${x},${y}`;
+              }).join(" ")} fill="none" stroke={C.red} strokeWidth="2" />
+              {Array.from({ length: diagonal.turns }).map((_, i) => {
+                const x = 10 + (280 / diagonal.segments) * (i + 1);
+                const y = 80 - (60 / diagonal.segments) * (i + 1);
+                return <circle key={i} cx={x} cy={y} r="3" fill={C.gold} />;
+              })}
+            </svg>
+            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", background: "#0F0F10", borderRadius: 8, padding: "10px 12px" }}><span style={{ fontSize: 13, color: C.muted, fontFamily: sans }}>총 코수</span><span style={{ color: C.cream, fontWeight: 700 }}>{Math.round(diagonal.totalSt)}코</span></div>
+              <div style={{ display: "flex", justifyContent: "space-between", background: "#0F0F10", borderRadius: 8, padding: "10px 12px" }}><span style={{ fontSize: 13, color: C.muted, fontFamily: sans }}>총 단수 (짝수 보정)</span><span style={{ color: C.cream, fontWeight: 700 }}>{diagonal.totalRows}단</span></div>
+              <div style={{ display: "flex", justifyContent: "space-between", background: "#0F0F10", borderRadius: 8, padding: "10px 12px" }}><span style={{ fontSize: 13, color: C.muted, fontFamily: sans }}>턴(되돌리기) 횟수</span><span style={{ color: C.red, fontWeight: 700 }}>{diagonal.turns}회</span></div>
+              <div style={{ display: "flex", justifyContent: "space-between", background: "#0F0F10", borderRadius: 8, padding: "10px 12px" }}><span style={{ fontSize: 13, color: C.muted, fontFamily: sans }}>구간당 코수 (균등)</span><span style={{ color: C.gold, fontWeight: 700 }}>{diagonal.stPerSegment.toFixed(1)}코</span></div>
+            </div>
+            <div style={{ marginTop: 14, fontSize: 12, color: C.muted, display: "flex", gap: 8, fontFamily: sans, lineHeight: 1.6 }}>
+              <Icon.Info /><span>숏로우는 좌우 한 쌍으로 처리되어 단수를 짝수로 보정합니다. 턴 횟수 = 보정 단수 ÷ 2, 구간당 코수 = 총 코수 ÷ (턴 횟수+1)로 균등 분배합니다.</span>
+            </div>
+          </div>
+        )}
+
+        {/* 분해 3기법 초대 문구 */}
+        <div style={{ marginTop: 26, padding: "20px 16px", background: "#121213", border: `1px solid ${C.cardBorder}`, borderRadius: 14 }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+            {CLASS_INVITE_LINES.map((line, i) => (
+              <p key={i} style={{
+                margin: 0, fontFamily: sans, lineHeight: 1.6,
+                fontSize: 12 + i * 1.5,
+                color: i === CLASS_INVITE_LINES.length - 1 ? C.gold : C.cream,
+                fontWeight: i === CLASS_INVITE_LINES.length - 1 ? 700 : 400,
+                opacity: 0.55 + i * 0.15,
+              }}>
+                {line}
+              </p>
+            ))}
+          </div>
+          <a href={CLASS_ROOM_URL} target="_blank" rel="noopener noreferrer" style={{
+            display: "block", marginTop: 16, textAlign: "center", textDecoration: "none",
+            background: C.red, color: C.cream, borderRadius: 10, padding: "12px 0",
+            fontSize: 14, fontWeight: 700, letterSpacing: "0.02em",
+          }}>
+            분해 3기법 클래스 룸으로 →
+          </a>
+        </div>
+
+        <VLoopRow count={13} opacity={0.14} color={C.red} />
+        <div style={{ textAlign: "center", fontSize: 11, color: C.goldDim, marginTop: 6 }}>ALL THAT KNITTING · Emotion Knit Universe</div>
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<KnitCalculatorSuite />);
+</script>
+</body>
+</html>
