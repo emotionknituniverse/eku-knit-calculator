@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>EKU 니트 산출 계산기 | All That Knitting</title>
+<meta name="robots" content="noindex, nofollow" />
+<title>EKU 니트 산출 계산기</title>
 <style>
   html, body { margin: 0; padding: 0; background: #0B0B0C; }
   * { box-sizing: border-box; }
@@ -52,14 +53,6 @@ const C = {
   redDim: "#6B2A2A",
   danger: "#B5605A"
 };
-
-// ============================================================
-// ✏️ 왕비님이 직접 편집하실 부분 — 여기 안의 글자만 바꾸시면 됩니다.
-// ============================================================
-const CLASS_ROOM_URL = "https://allthatknitting.co.kr/"; // 클래스 룸 페이지 주소로 교체하세요
-const CLASS_INVITE_LINES = ["이 숫자는 계단식입니다. 가위로 자른 듯한 자유로운 곡선을 원하신다면 — 분해 3기법으로 들어오세요.", "여기까지는 누구나 갈 수 있는 길입니다. 선을 내 뜻대로 다루고 싶다면, 클래스로 오세요.", "계단식 산출은 출발점일 뿐입니다. 선을 자유자재로 다루는 법은 분해 3기법 수업에서 만나요.", "이 지구상의 모든 디자인을 만들고 싶다면 — 모두, 공부하러 들어오세요."];
-// ============================================================
-
 const sans = "ui-sans-serif, system-ui";
 const inputStyle = {
   background: "#0F0F10",
@@ -223,6 +216,331 @@ const Icon = {
     y1: "8",
     x2: "12.01",
     y2: "8"
+  })),
+  Yoke: ({
+    color = C.gold,
+    size = 15
+  }) => /*#__PURE__*/React.createElement("svg", {
+    width: size,
+    height: size,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: color,
+    strokeWidth: "2"
+  }, /*#__PURE__*/React.createElement("circle", {
+    cx: "12",
+    cy: "12",
+    r: "3"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "12",
+    cy: "12",
+    r: "7"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "12",
+    cy: "12",
+    r: "10.5"
+  })),
+  Skein: ({
+    color = C.gold,
+    size = 15
+  }) => /*#__PURE__*/React.createElement("svg", {
+    width: size,
+    height: size,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: color,
+    strokeWidth: "2"
+  }, /*#__PURE__*/React.createElement("circle", {
+    cx: "12",
+    cy: "12",
+    r: "9"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M5 9c3 2 11 2 14 0"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M5 15c3-2 11-2 14 0"
+  })),
+  Sock: ({
+    color = C.gold,
+    size = 15
+  }) => /*#__PURE__*/React.createElement("svg", {
+    width: size,
+    height: size,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: color,
+    strokeWidth: "2"
+  }, /*#__PURE__*/React.createElement("path", {
+    d: "M8 2v9l-4 4v4a2 2 0 0 0 2 2h9a3 3 0 0 0 3-3c0-3-3-4-5-6V2z"
+  })),
+  Sleeve: ({
+    color = C.gold,
+    size = 15
+  }) => /*#__PURE__*/React.createElement("svg", {
+    width: size,
+    height: size,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: color,
+    strokeWidth: "2"
+  }, /*#__PURE__*/React.createElement("path", {
+    d: "M3 4l6 1 3-2 3 2 6-1v6l-4 1v10H7V11L3 10z"
+  })),
+  Grid: ({
+    color = C.gold,
+    size = 15
+  }) => /*#__PURE__*/React.createElement("svg", {
+    width: size,
+    height: size,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: color,
+    strokeWidth: "2"
+  }, /*#__PURE__*/React.createElement("rect", {
+    x: "3",
+    y: "3",
+    width: "7",
+    height: "7"
+  }), /*#__PURE__*/React.createElement("rect", {
+    x: "14",
+    y: "3",
+    width: "7",
+    height: "7"
+  }), /*#__PURE__*/React.createElement("rect", {
+    x: "3",
+    y: "14",
+    width: "7",
+    height: "7"
+  }), /*#__PURE__*/React.createElement("rect", {
+    x: "14",
+    y: "14",
+    width: "7",
+    height: "7"
+  })),
+  Pocket: ({
+    color = C.gold,
+    size = 15
+  }) => /*#__PURE__*/React.createElement("svg", {
+    width: size,
+    height: size,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: color,
+    strokeWidth: "2"
+  }, /*#__PURE__*/React.createElement("path", {
+    d: "M4 9h16v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9z"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M4 9l3-6h10l3 6"
+  })),
+  Needle: ({
+    color = C.gold,
+    size = 15
+  }) => /*#__PURE__*/React.createElement("svg", {
+    width: size,
+    height: size,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: color,
+    strokeWidth: "2"
+  }, /*#__PURE__*/React.createElement("line", {
+    x1: "4",
+    y1: "20",
+    x2: "19",
+    y2: "5"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "20.5",
+    cy: "3.5",
+    r: "1.5",
+    fill: color,
+    stroke: "none"
+  })),
+  Neckline: ({
+    color = C.gold,
+    size = 15
+  }) => /*#__PURE__*/React.createElement("svg", {
+    width: size,
+    height: size,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: color,
+    strokeWidth: "2"
+  }, /*#__PURE__*/React.createElement("path", {
+    d: "M3 5h6l3 6 3-6h6"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M3 5v3a9 9 0 0 0 18 0V5"
+  })),
+  Raglan: ({
+    color = C.gold,
+    size = 15
+  }) => /*#__PURE__*/React.createElement("svg", {
+    width: size,
+    height: size,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: color,
+    strokeWidth: "2"
+  }, /*#__PURE__*/React.createElement("line", {
+    x1: "12",
+    y1: "2",
+    x2: "3",
+    y2: "11"
+  }), /*#__PURE__*/React.createElement("line", {
+    x1: "12",
+    y1: "2",
+    x2: "21",
+    y2: "11"
+  }), /*#__PURE__*/React.createElement("line", {
+    x1: "3",
+    y1: "11",
+    x2: "3",
+    y2: "22"
+  }), /*#__PURE__*/React.createElement("line", {
+    x1: "21",
+    y1: "11",
+    x2: "21",
+    y2: "22"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "12",
+    cy: "2",
+    r: "1.5",
+    fill: color,
+    stroke: "none"
+  })),
+  Hat: ({
+    color = C.gold,
+    size = 15
+  }) => /*#__PURE__*/React.createElement("svg", {
+    width: size,
+    height: size,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: color,
+    strokeWidth: "2"
+  }, /*#__PURE__*/React.createElement("path", {
+    d: "M5 14a7 7 0 0 1 14 0"
+  }), /*#__PURE__*/React.createElement("rect", {
+    x: "3",
+    y: "14",
+    width: "18",
+    height: "4",
+    rx: "2"
+  })),
+  YokeDown: ({
+    color = C.gold,
+    size = 15
+  }) => /*#__PURE__*/React.createElement("svg", {
+    width: size,
+    height: size,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: color,
+    strokeWidth: "2"
+  }, /*#__PURE__*/React.createElement("circle", {
+    cx: "12",
+    cy: "12",
+    r: "10.5"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "12",
+    cy: "12",
+    r: "7"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "12",
+    cy: "12",
+    r: "3",
+    fill: color,
+    stroke: "none"
+  })),
+  Blocking: ({
+    color = C.gold,
+    size = 15
+  }) => /*#__PURE__*/React.createElement("svg", {
+    width: size,
+    height: size,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: color,
+    strokeWidth: "2"
+  }, /*#__PURE__*/React.createElement("rect", {
+    x: "6",
+    y: "6",
+    width: "12",
+    height: "12"
+  }), /*#__PURE__*/React.createElement("line", {
+    x1: "2",
+    y1: "12",
+    x2: "5",
+    y2: "12"
+  }), /*#__PURE__*/React.createElement("line", {
+    x1: "19",
+    y1: "12",
+    x2: "22",
+    y2: "12"
+  }), /*#__PURE__*/React.createElement("line", {
+    x1: "12",
+    y1: "2",
+    x2: "12",
+    y2: "5"
+  }), /*#__PURE__*/React.createElement("line", {
+    x1: "12",
+    y1: "19",
+    x2: "12",
+    y2: "22"
+  })),
+  Buttonhole: ({
+    color = C.gold,
+    size = 15
+  }) => /*#__PURE__*/React.createElement("svg", {
+    width: size,
+    height: size,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: color,
+    strokeWidth: "2"
+  }, /*#__PURE__*/React.createElement("circle", {
+    cx: "5",
+    cy: "12",
+    r: "2"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "12",
+    cy: "12",
+    r: "2"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "19",
+    cy: "12",
+    r: "2"
+  })),
+  Coin: ({
+    color = C.gold,
+    size = 15
+  }) => /*#__PURE__*/React.createElement("svg", {
+    width: size,
+    height: size,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: color,
+    strokeWidth: "2"
+  }, /*#__PURE__*/React.createElement("circle", {
+    cx: "12",
+    cy: "12",
+    r: "9"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M9 9.5a3 1.5 0 1 1 6 0c0 1.5-1.5 2-3 2.5s-3 1-3 2.5a3 1.5 0 1 0 6 0"
+  })),
+  Clock: ({
+    color = C.gold,
+    size = 15
+  }) => /*#__PURE__*/React.createElement("svg", {
+    width: size,
+    height: size,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: color,
+    strokeWidth: "2"
+  }, /*#__PURE__*/React.createElement("circle", {
+    cx: "12",
+    cy: "12",
+    r: "9"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M12 7v5l3 3"
   }))
 };
 function VLoopRow({
@@ -283,6 +601,20 @@ function KnitCalculatorSuite() {
   } : p));
   const removePart = id => setParts(ps => ps.filter(p => p.id !== id));
   const addPart = () => setParts(ps => [...ps, newPart("새 부위", "width", 20, 1)]);
+
+  // 균등 분배 헬퍼: total을 groups로 나눠 가장 균등한 두 묶음(기본/+1)으로 반환
+  const distributeEvenly = (total, groups) => {
+    const g = Math.max(1, Math.round(groups) || 1);
+    const t = Math.max(0, Math.round(total) || 0);
+    const base = Math.floor(t / g);
+    const extra = t % g;
+    return {
+      base,
+      extra,
+      longCount: extra,
+      shortCount: g - extra
+    };
+  };
   const [startSt, setStartSt] = useState(120);
   const [endSt, setEndSt] = useState(96);
   const [overRows, setOverRows] = useState(20);
@@ -290,15 +622,14 @@ function KnitCalculatorSuite() {
     const changes = Math.abs(startSt - endSt);
     const rows = Math.max(1, Number(overRows) || 1);
     if (changes === 0) return null;
-    const base = Math.floor(rows / changes);
-    const extra = rows % changes;
+    const d = distributeEvenly(rows, changes);
     return {
       changes,
       rows,
-      base,
-      extra,
-      longCount: extra,
-      shortCount: changes - extra,
+      base: d.base,
+      extra: d.extra,
+      longCount: d.longCount,
+      shortCount: d.shortCount,
       isIncrease: endSt > startSt
     };
   }, [startSt, endSt, overRows]);
@@ -318,6 +649,485 @@ function KnitCalculatorSuite() {
       stPerSegment: totalSt / segments
     };
   }, [diagWidthCm, diagHeightCm, stPerCm, rowPerCm]);
+
+  // ---- 탑다운 요크 ----
+  const [yokeStartSt, setYokeStartSt] = useState(88);
+  const [yokeTargetSt, setYokeTargetSt] = useState(200);
+  const [yokeDepthCm, setYokeDepthCm] = useState(18);
+  const [yokeIncRounds, setYokeIncRounds] = useState(10);
+  const yoke = useMemo(() => {
+    const totalIncrease = Math.max(0, yokeTargetSt - yokeStartSt);
+    const totalRounds = Math.max(1, Math.round(yokeDepthCm * rowPerCm));
+    const incRounds = Math.max(1, Math.min(Number(yokeIncRounds) || 1, totalRounds));
+    const roundSpacing = distributeEvenly(totalRounds, incRounds); // 증가 라운드를 전체 단수 안에 배치
+    const stitchAmount = distributeEvenly(totalIncrease, incRounds); // 매 증가 라운드마다 늘릴 코수
+    return {
+      totalIncrease,
+      totalRounds,
+      incRounds,
+      roundSpacing,
+      stitchAmount
+    };
+  }, [yokeStartSt, yokeTargetSt, yokeDepthCm, yokeIncRounds, rowPerCm]);
+
+  // ---- 실 굵기 환산표 (Craft Yarn Council 표준 카테고리) ----
+  const YARN_WEIGHTS = [{
+    id: 0,
+    name: "레이스 (Lace)",
+    stMin: 33,
+    stMax: 40,
+    needleMin: 1.5,
+    needleMax: 2.25
+  }, {
+    id: 1,
+    name: "패핑거링/소크 (Fingering/Sock)",
+    stMin: 27,
+    stMax: 32,
+    needleMin: 2.25,
+    needleMax: 3.25
+  }, {
+    id: 2,
+    name: "스포트 (Sport)",
+    stMin: 23,
+    stMax: 26,
+    needleMin: 3.25,
+    needleMax: 3.75
+  }, {
+    id: 3,
+    name: "DK",
+    stMin: 21,
+    stMax: 24,
+    needleMin: 3.75,
+    needleMax: 4.5
+  }, {
+    id: 4,
+    name: "워스티드 (Worsted)",
+    stMin: 16,
+    stMax: 20,
+    needleMin: 4.5,
+    needleMax: 5.5
+  }, {
+    id: 5,
+    name: "아란 (Aran)",
+    stMin: 14,
+    stMax: 17,
+    needleMin: 5,
+    needleMax: 5.5
+  }, {
+    id: 6,
+    name: "벌키 (Bulky)",
+    stMin: 12,
+    stMax: 15,
+    needleMin: 5.5,
+    needleMax: 8
+  }, {
+    id: 7,
+    name: "수퍼벌키 (Super Bulky)",
+    stMin: 7,
+    stMax: 11,
+    needleMin: 8,
+    needleMax: 12.75
+  }, {
+    id: 8,
+    name: "점보 (Jumbo)",
+    stMin: 1,
+    stMax: 6,
+    needleMin: 12.75,
+    needleMax: 25
+  }];
+  const [yarnGaugeInput, setYarnGaugeInput] = useState(20);
+  const matchedWeight = useMemo(() => {
+    const perInchEquivalent = yarnGaugeInput; // 10cm 기준 스티치 수 (위 표는 10cm 환산값)
+    let best = YARN_WEIGHTS[0];
+    let bestDist = Infinity;
+    YARN_WEIGHTS.forEach(w => {
+      const mid = (w.stMin + w.stMax) / 2;
+      const dist = Math.abs(mid - perInchEquivalent);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = w;
+      }
+    });
+    return best;
+  }, [yarnGaugeInput]);
+
+  // ---- 실 사용량 계산 ----
+  const [swatchGrams, setSwatchGrams] = useState(10);
+  const [swatchMeters, setSwatchMeters] = useState(22);
+  const [swatchWCm, setSwatchWCm] = useState(10);
+  const [swatchHCm, setSwatchHCm] = useState(10);
+  const [totalAreaCm2, setTotalAreaCm2] = useState(6000);
+  const [bufferPct, setBufferPct] = useState(10);
+  const yarnUsage = useMemo(() => {
+    const swatchArea = Math.max(1, swatchWCm * swatchHCm);
+    const meterPerCm2 = swatchMeters / swatchArea;
+    const gramPerCm2 = swatchGrams / swatchArea;
+    const neededMeters = meterPerCm2 * totalAreaCm2;
+    const neededGrams = gramPerCm2 * totalAreaCm2;
+    const buffer = 1 + (Number(bufferPct) || 0) / 100;
+    return {
+      meterPerCm2,
+      gramPerCm2,
+      neededMeters: neededMeters * buffer,
+      neededGrams: neededGrams * buffer
+    };
+  }, [swatchGrams, swatchMeters, swatchWCm, swatchHCm, totalAreaCm2, bufferPct]);
+
+  // ---- 스웨터 종합 (이즈 포함) ----
+  const [swChestCm, setSwChestCm] = useState(90);
+  const [swLengthCm, setSwLengthCm] = useState(58);
+  const [swShoulderCm, setSwShoulderCm] = useState(40);
+  const [swArmholeCm, setSwArmholeCm] = useState(20);
+  const [swSleeveCm, setSwSleeveCm] = useState(58);
+  const [swCuffCm, setSwCuffCm] = useState(18);
+  const [swUpperArmCm, setSwUpperArmCm] = useState(32);
+  const [easeType, setEaseType] = useState("relaxed");
+  const EASE_MAP = {
+    fitted: 5,
+    relaxed: 8,
+    oversized: 16
+  };
+  const sweater = useMemo(() => {
+    const ease = EASE_MAP[easeType];
+    const chestWithEase = swChestCm + ease;
+    const toSt = cm => Math.round(cm * stPerCm);
+    const toRow = cm => Math.round(cm * rowPerCm);
+    return {
+      ease,
+      chestWithEase,
+      bodySt: toSt(chestWithEase),
+      halfChestSt: Math.round(toSt(chestWithEase) / 2),
+      lengthRow: toRow(swLengthCm),
+      shoulderSt: toSt(swShoulderCm),
+      armholeRow: toRow(swArmholeCm),
+      sleeveRow: toRow(swSleeveCm),
+      cuffSt: toSt(swCuffCm),
+      upperArmSt: toSt(swUpperArmCm)
+    };
+  }, [swChestCm, swLengthCm, swShoulderCm, swArmholeCm, swSleeveCm, swCuffCm, swUpperArmCm, easeType, stPerCm, rowPerCm]);
+
+  // ---- 양말 계산기 ----
+  const [footLengthCm, setFootLengthCm] = useState(24);
+  const [footCircCm, setFootCircCm] = useState(21);
+  const sock = useMemo(() => {
+    let coSt = Math.round(footCircCm * stPerCm);
+    coSt = Math.round(coSt / 4) * 4; // 4의 배수로 보정 (양말 통상 규칙)
+    const heelFlapSt = Math.round(coSt / 2);
+    const heelTurns = Math.max(1, Math.floor((heelFlapSt - 2) / 2));
+    const toeRemainSt = Math.min(16, coSt);
+    const toeDecRounds = Math.max(1, Math.ceil((coSt - toeRemainSt) / 8));
+    const legRow = Math.round(footLengthCm * 0.15 * rowPerCm); // 발목 길이 약식(발길이의 15% 가정)
+    return {
+      coSt,
+      heelFlapSt,
+      heelTurns,
+      toeRemainSt,
+      toeDecRounds,
+      legRow
+    };
+  }, [footLengthCm, footCircCm, stPerCm, rowPerCm]);
+
+  // ---- 소매 계산기 ----
+  const [cuffCircCm, setCuffCircCm] = useState(18);
+  const [upperArmCircCm, setUpperArmCircCm] = useState(32);
+  const [sleeveLenCm, setSleeveLenCm] = useState(45);
+  const sleeve = useMemo(() => {
+    const cuffSt = Math.round(cuffCircCm * stPerCm);
+    const upperSt = Math.round(upperArmCircCm * stPerCm);
+    const totalRows = Math.max(1, Math.round(sleeveLenCm * rowPerCm));
+    const totalInc = Math.max(0, upperSt - cuffSt);
+    const incEvents = Math.max(1, Math.round(totalInc / 2)); // 양쪽 동시 증가 가정 → 짝수 단위 이벤트
+    const spacing = distributeEvenly(totalRows, incEvents);
+    return {
+      cuffSt,
+      upperSt,
+      totalRows,
+      totalInc,
+      incEvents,
+      spacing
+    };
+  }, [cuffCircCm, upperArmCircCm, sleeveLenCm, stPerCm, rowPerCm]);
+
+  // ---- 펀치카드 생성기 ----
+  const [pcWidth, setPcWidth] = useState(24);
+  const [pcHeight, setPcHeight] = useState(20);
+  const [pcGrid, setPcGrid] = useState(() => Array.from({
+    length: 20
+  }, () => Array.from({
+    length: 24
+  }, () => false)));
+  const togglePcCell = (r, c) => {
+    setPcGrid(g => g.map((row, ri) => ri === r ? row.map((cell, ci) => ci === c ? !cell : cell) : row));
+  };
+  const resizePcGrid = (w, h) => {
+    setPcWidth(w);
+    setPcHeight(h);
+    setPcGrid(Array.from({
+      length: h
+    }, () => Array.from({
+      length: w
+    }, () => false)));
+  };
+  const clearPcGrid = () => setPcGrid(Array.from({
+    length: pcHeight
+  }, () => Array.from({
+    length: pcWidth
+  }, () => false)));
+
+  // ---- 포켓 계산기 ----
+  const [pocketWCm, setPocketWCm] = useState(14);
+  const [pocketDCm, setPocketDCm] = useState(13);
+  const [pocketFromHemCm, setPocketFromHemCm] = useState(8);
+  const pocket = useMemo(() => ({
+    widthSt: Math.round(pocketWCm * stPerCm),
+    depthRow: Math.round(pocketDCm * rowPerCm),
+    fromHemRow: Math.round(pocketFromHemCm * rowPerCm)
+  }), [pocketWCm, pocketDCm, pocketFromHemCm, stPerCm, rowPerCm]);
+
+  // ---- 바늘 사이즈 환산표 ----
+  const NEEDLE_SIZES = [{
+    mm: 2.0,
+    us: "0",
+    uk: "14"
+  }, {
+    mm: 2.25,
+    us: "1",
+    uk: "13"
+  }, {
+    mm: 2.75,
+    us: "2",
+    uk: "12"
+  }, {
+    mm: 3.0,
+    us: "—",
+    uk: "11"
+  }, {
+    mm: 3.25,
+    us: "3",
+    uk: "10"
+  }, {
+    mm: 3.5,
+    us: "4",
+    uk: "—"
+  }, {
+    mm: 3.75,
+    us: "5",
+    uk: "9"
+  }, {
+    mm: 4.0,
+    us: "6",
+    uk: "8"
+  }, {
+    mm: 4.5,
+    us: "7",
+    uk: "7"
+  }, {
+    mm: 5.0,
+    us: "8",
+    uk: "6"
+  }, {
+    mm: 5.5,
+    us: "9",
+    uk: "5"
+  }, {
+    mm: 6.0,
+    us: "10",
+    uk: "4"
+  }, {
+    mm: 6.5,
+    us: "10.5",
+    uk: "3"
+  }, {
+    mm: 7.0,
+    us: "—",
+    uk: "2"
+  }, {
+    mm: 7.5,
+    us: "—",
+    uk: "1"
+  }, {
+    mm: 8.0,
+    us: "11",
+    uk: "0"
+  }, {
+    mm: 9.0,
+    us: "13",
+    uk: "00"
+  }, {
+    mm: 10.0,
+    us: "15",
+    uk: "000"
+  }, {
+    mm: 12.75,
+    us: "17",
+    uk: "—"
+  }, {
+    mm: 15.0,
+    us: "19",
+    uk: "—"
+  }, {
+    mm: 19.0,
+    us: "35",
+    uk: "—"
+  }, {
+    mm: 25.0,
+    us: "50",
+    uk: "—"
+  }];
+  const [needleMmInput, setNeedleMmInput] = useState(4.0);
+  const matchedNeedle = useMemo(() => {
+    let best = NEEDLE_SIZES[0],
+      bestDist = Infinity;
+    NEEDLE_SIZES.forEach(n => {
+      const d = Math.abs(n.mm - needleMmInput);
+      if (d < bestDist) {
+        bestDist = d;
+        best = n;
+      }
+    });
+    return best;
+  }, [needleMmInput]);
+
+  // ---- 넥라인 계산기 ----
+  const [neckWidthCm, setNeckWidthCm] = useState(18);
+  const [neckDepthCm, setNeckDepthCm] = useState(8);
+  const [neckType, setNeckType] = useState("crew");
+  const neckline = useMemo(() => {
+    const totalSt = Math.round(neckWidthCm * stPerCm);
+    const centerBindOff = Math.round(totalSt * 0.4);
+    const sideSt = Math.round((totalSt - centerBindOff) / 2);
+    const depthRow = Math.max(1, Math.round(neckDepthCm * rowPerCm));
+    const sideSpacing = distributeEvenly(depthRow, sideSt);
+    return {
+      totalSt,
+      centerBindOff,
+      sideSt,
+      depthRow,
+      sideSpacing
+    };
+  }, [neckWidthCm, neckDepthCm, neckType, stPerCm, rowPerCm]);
+
+  // ---- 래글란 계산기 ----
+  const [raglanNeckSt, setRaglanNeckSt] = useState(72);
+  const [raglanBustSt, setRaglanBustSt] = useState(200);
+  const [raglanArmholeCm, setRaglanArmholeCm] = useState(20);
+  const raglan = useMemo(() => {
+    const totalInc = Math.max(0, raglanBustSt - raglanNeckSt);
+    const incEvents = Math.max(1, Math.round(totalInc / 8)); // 4개 래글란선 × 2코 = 8코씩 증가
+    const totalRows = Math.max(1, Math.round(raglanArmholeCm * rowPerCm));
+    const spacing = distributeEvenly(totalRows, incEvents);
+    const leftover = totalInc - incEvents * 8;
+    return {
+      totalInc,
+      incEvents,
+      totalRows,
+      spacing,
+      leftover
+    };
+  }, [raglanNeckSt, raglanBustSt, raglanArmholeCm, rowPerCm]);
+
+  // ---- 모자 계산기 ----
+  const [hatHeadCircCm, setHatHeadCircCm] = useState(56);
+  const [hatTotalLenCm, setHatTotalLenCm] = useState(22);
+  const [hatBrimLenCm, setHatBrimLenCm] = useState(5);
+  const [hatDecPoints, setHatDecPoints] = useState(8);
+  const hat = useMemo(() => {
+    const coSt = Math.round(hatHeadCircCm * stPerCm * 0.9); // 모자는 신축을 고려해 약 10% 마이너스 이즈
+    const brimRow = Math.round(hatBrimLenCm * rowPerCm);
+    const crownDepthCm = Math.max(0, hatTotalLenCm - hatBrimLenCm);
+    const crownRows = Math.max(1, Math.round(crownDepthCm * rowPerCm));
+    const decPoints = Math.max(4, Math.round(hatDecPoints));
+    const decEvents = Math.max(1, Math.round((coSt - decPoints) / decPoints));
+    const spacing = distributeEvenly(crownRows, decEvents);
+    return {
+      coSt,
+      brimRow,
+      crownRows,
+      decPoints,
+      decEvents,
+      spacing
+    };
+  }, [hatHeadCircCm, hatTotalLenCm, hatBrimLenCm, hatDecPoints, stPerCm, rowPerCm]);
+
+  // ---- 보텀업 서큘러 요크 ----
+  const [buStartSt, setBuStartSt] = useState(200);
+  const [buTargetSt, setBuTargetSt] = useState(88);
+  const [buDepthCm, setBuDepthCm] = useState(18);
+  const [buDecRounds, setBuDecRounds] = useState(10);
+  const bottomUpYoke = useMemo(() => {
+    const totalDecrease = Math.max(0, buStartSt - buTargetSt);
+    const totalRounds = Math.max(1, Math.round(buDepthCm * rowPerCm));
+    const decRounds = Math.max(1, Math.min(Number(buDecRounds) || 1, totalRounds));
+    const roundSpacing = distributeEvenly(totalRounds, decRounds);
+    const stitchAmount = distributeEvenly(totalDecrease, decRounds);
+    return {
+      totalDecrease,
+      totalRounds,
+      decRounds,
+      roundSpacing,
+      stitchAmount
+    };
+  }, [buStartSt, buTargetSt, buDepthCm, buDecRounds, rowPerCm]);
+
+  // ---- 블로킹 계산기 ----
+  const [blockPreCm, setBlockPreCm] = useState(50);
+  const [blockStretchPct, setBlockStretchPct] = useState(8);
+  const [blockTargetCm, setBlockTargetCm] = useState(54);
+  const blocking = useMemo(() => {
+    const afterBlock = blockPreCm * (1 + (Number(blockStretchPct) || 0) / 100);
+    const neededPreBlock = blockTargetCm / (1 + (Number(blockStretchPct) || 0) / 100);
+    return {
+      afterBlock,
+      neededPreBlock
+    };
+  }, [blockPreCm, blockStretchPct, blockTargetCm]);
+
+  // ---- 단춧구멍 간격 계산기 ----
+  const [bandLenCm, setBandLenCm] = useState(50);
+  const [buttonCount, setButtonCount] = useState(6);
+  const [edgeMarginCm, setEdgeMarginCm] = useState(2);
+  const buttonhole = useMemo(() => {
+    const bandRows = Math.max(1, Math.round(bandLenCm * rowPerCm));
+    const marginRows = Math.round(edgeMarginCm * rowPerCm);
+    const usableRows = Math.max(1, bandRows - marginRows * 2);
+    const count = Math.max(2, Math.round(buttonCount));
+    const spacing = distributeEvenly(usableRows, count - 1);
+    return {
+      bandRows,
+      marginRows,
+      usableRows,
+      count,
+      spacing
+    };
+  }, [bandLenCm, buttonCount, edgeMarginCm, rowPerCm]);
+
+  // ---- 실 비용 계산기 ----
+  const [costNeededG, setCostNeededG] = useState(450);
+  const [costBallG, setCostBallG] = useState(100);
+  const [costPerBall, setCostPerBall] = useState(8000);
+  const yarnCost = useMemo(() => {
+    const ballsNeeded = Math.ceil(costNeededG / Math.max(1, costBallG));
+    const totalCost = ballsNeeded * costPerBall;
+    return {
+      ballsNeeded,
+      totalCost
+    };
+  }, [costNeededG, costBallG, costPerBall]);
+
+  // ---- 뜨기 속도 / 예상 시간 ----
+  const [speedStPerMin, setSpeedStPerMin] = useState(25);
+  const [speedTotalSt, setSpeedTotalSt] = useState(40000);
+  const [speedMinPerDay, setSpeedMinPerDay] = useState(60);
+  const speedEstimate = useMemo(() => {
+    const totalMinutes = speedTotalSt / Math.max(1, speedStPerMin);
+    const totalHours = totalMinutes / 60;
+    const days = Math.ceil(totalMinutes / Math.max(1, speedMinPerDay));
+    return {
+      totalMinutes,
+      totalHours,
+      days
+    };
+  }, [speedStPerMin, speedTotalSt, speedMinPerDay]);
   const TabBtn = ({
     id,
     IconComp,
@@ -379,7 +1189,7 @@ function KnitCalculatorSuite() {
       marginTop: 6,
       fontFamily: sans
     }
-  }, "기본 산출 · 균등 증감 분배 · 사선·숏로우 처리")), /*#__PURE__*/React.createElement(VLoopRow, {
+  }, "게이지부터 비용·시간까지, 니트 산출 도구 20종")), /*#__PURE__*/React.createElement(VLoopRow, {
     count: 13,
     opacity: 0.22
   }), /*#__PURE__*/React.createElement("div", {
@@ -438,7 +1248,8 @@ function KnitCalculatorSuite() {
       display: "flex",
       gap: 8,
       marginTop: 18,
-      marginBottom: 18
+      marginBottom: 18,
+      flexWrap: "wrap"
     }
   }, /*#__PURE__*/React.createElement(TabBtn, {
     id: "basic",
@@ -454,6 +1265,91 @@ function KnitCalculatorSuite() {
     id: "diagonal",
     IconComp: Icon.Branch,
     label: "사선·숏로우",
+    accent: C.red
+  }), /*#__PURE__*/React.createElement(TabBtn, {
+    id: "yoke",
+    IconComp: Icon.Yoke,
+    label: "탑다운 요크",
+    accent: C.gold
+  }), /*#__PURE__*/React.createElement(TabBtn, {
+    id: "yarnweight",
+    IconComp: Icon.Skein,
+    label: "실 굵기 환산",
+    accent: C.gold
+  }), /*#__PURE__*/React.createElement(TabBtn, {
+    id: "yarnusage",
+    IconComp: Icon.Skein,
+    label: "실 사용량",
+    accent: C.gold
+  }), /*#__PURE__*/React.createElement(TabBtn, {
+    id: "sweater",
+    IconComp: Icon.Ruler,
+    label: "스웨터 종합",
+    accent: C.red
+  }), /*#__PURE__*/React.createElement(TabBtn, {
+    id: "sock",
+    IconComp: Icon.Sock,
+    label: "양말",
+    accent: C.red
+  }), /*#__PURE__*/React.createElement(TabBtn, {
+    id: "sleeve",
+    IconComp: Icon.Sleeve,
+    label: "소매",
+    accent: C.gold
+  }), /*#__PURE__*/React.createElement(TabBtn, {
+    id: "punchcard",
+    IconComp: Icon.Grid,
+    label: "펀치카드",
+    accent: C.gold
+  }), /*#__PURE__*/React.createElement(TabBtn, {
+    id: "pocket",
+    IconComp: Icon.Pocket,
+    label: "포켓",
+    accent: C.red
+  }), /*#__PURE__*/React.createElement(TabBtn, {
+    id: "needlesize",
+    IconComp: Icon.Needle,
+    label: "바늘 사이즈",
+    accent: C.red
+  }), /*#__PURE__*/React.createElement(TabBtn, {
+    id: "neckline",
+    IconComp: Icon.Neckline,
+    label: "넥라인",
+    accent: C.gold
+  }), /*#__PURE__*/React.createElement(TabBtn, {
+    id: "raglan",
+    IconComp: Icon.Raglan,
+    label: "래글란",
+    accent: C.gold
+  }), /*#__PURE__*/React.createElement(TabBtn, {
+    id: "hat",
+    IconComp: Icon.Hat,
+    label: "모자",
+    accent: C.red
+  }), /*#__PURE__*/React.createElement(TabBtn, {
+    id: "bottomupyoke",
+    IconComp: Icon.YokeDown,
+    label: "보텀업 요크",
+    accent: C.red
+  }), /*#__PURE__*/React.createElement(TabBtn, {
+    id: "blocking",
+    IconComp: Icon.Blocking,
+    label: "블로킹",
+    accent: C.gold
+  }), /*#__PURE__*/React.createElement(TabBtn, {
+    id: "buttonhole",
+    IconComp: Icon.Buttonhole,
+    label: "단춧구멍",
+    accent: C.gold
+  }), /*#__PURE__*/React.createElement(TabBtn, {
+    id: "yarncost",
+    IconComp: Icon.Coin,
+    label: "실 비용",
+    accent: C.red
+  }), /*#__PURE__*/React.createElement(TabBtn, {
+    id: "speedestimate",
+    IconComp: Icon.Clock,
+    label: "뜨기 시간",
     accent: C.red
   })), tab === "basic" && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
     style: {
@@ -836,60 +1732,2308 @@ function KnitCalculatorSuite() {
       fontFamily: sans,
       lineHeight: 1.6
     }
-  }, /*#__PURE__*/React.createElement(Icon.Info, null), /*#__PURE__*/React.createElement("span", null, "숏로우는 좌우 한 쌍으로 처리되어 단수를 짝수로 보정합니다. 턴 횟수 = 보정 단수 ÷ 2, 구간당 코수 = 총 코수 ÷ (턴 횟수+1)로 균등 분배합니다."))), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement(Icon.Info, null), /*#__PURE__*/React.createElement("span", null, "숏로우는 좌우 한 쌍으로 처리되어 단수를 짝수로 보정합니다. 턴 횟수 = 보정 단수 ÷ 2, 구간당 코수 = 총 코수 ÷ (턴 횟수+1)로 균등 분배합니다."))), tab === "yoke" && /*#__PURE__*/React.createElement("div", {
+    style: cardStyle
+  }, /*#__PURE__*/React.createElement("div", {
     style: {
-      marginTop: 26,
-      padding: "20px 16px",
-      background: "#121213",
-      border: `1px solid ${C.cardBorder}`,
-      borderRadius: 14
+      fontSize: 14,
+      fontWeight: 600,
+      marginBottom: 14,
+      color: C.gold
+    }
+  }, "탑다운 요크 (목~가슴 증가)"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "grid",
+      gridTemplateColumns: "1fr 1fr",
+      gap: 10,
+      marginBottom: 10
+    }
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "목 코수(시작)"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: yokeStartSt,
+    onChange: e => setYokeStartSt(Number(e.target.value) || 0)
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "가슴 코수(목표)"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: yokeTargetSt,
+    onChange: e => setYokeTargetSt(Number(e.target.value) || 0)
+  }))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "grid",
+      gridTemplateColumns: "1fr 1fr",
+      gap: 10
+    }
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "요크 깊이(cm)"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: yokeDepthCm,
+    onChange: e => setYokeDepthCm(Number(e.target.value) || 0)
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "증가 라운드 횟수"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: yokeIncRounds,
+    onChange: e => setYokeIncRounds(Number(e.target.value) || 0)
+  }))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 16,
+      paddingTop: 14,
+      borderTop: `1px solid ${C.cardBorder}`
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
       flexDirection: "column",
+      gap: 8
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "10px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      color: C.muted,
+      fontFamily: sans
+    }
+  }, "전체 단수 (요크 깊이)"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.cream,
+      fontWeight: 700
+    }
+  }, yoke.totalRounds, "단")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "10px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      color: C.muted,
+      fontFamily: sans
+    }
+  }, "총 증가 코수"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.gold,
+      fontWeight: 700
+    }
+  }, "+", yoke.totalIncrease, "코"))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 14,
+      fontSize: 13,
+      color: C.muted,
+      fontFamily: sans
+    }
+  }, "① 증가 라운드 배치 (전체 ", yoke.totalRounds, "단 안에서 ", yoke.incRounds, "회)"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      flexDirection: "column",
+      gap: 6,
+      marginTop: 6
+    }
+  }, yoke.roundSpacing.shortCount > 0 && /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "8px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      fontFamily: sans
+    }
+  }, "매 ", yoke.roundSpacing.base, "단마다"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.gold,
+      fontWeight: 700
+    }
+  }, yoke.roundSpacing.shortCount, "회")), yoke.roundSpacing.longCount > 0 && /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "8px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      fontFamily: sans
+    }
+  }, "매 ", yoke.roundSpacing.base + 1, "단마다"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.gold,
+      fontWeight: 700
+    }
+  }, yoke.roundSpacing.longCount, "회"))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 14,
+      fontSize: 13,
+      color: C.muted,
+      fontFamily: sans
+    }
+  }, "② 증가 라운드 1회당 늘리는 코수"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      flexDirection: "column",
+      gap: 6,
+      marginTop: 6
+    }
+  }, yoke.stitchAmount.shortCount > 0 && /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "8px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      fontFamily: sans
+    }
+  }, yoke.stitchAmount.shortCount, "회는"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.red,
+      fontWeight: 700
+    }
+  }, "+", yoke.stitchAmount.base, "코")), yoke.stitchAmount.longCount > 0 && /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "8px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      fontFamily: sans
+    }
+  }, yoke.stitchAmount.longCount, "회는"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.red,
+      fontWeight: 700
+    }
+  }, "+", yoke.stitchAmount.base + 1, "코")))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 14,
+      fontSize: 12,
+      color: C.muted,
+      display: "flex",
+      gap: 8,
+      fontFamily: sans,
+      lineHeight: 1.6
+    }
+  }, /*#__PURE__*/React.createElement(Icon.Info, {
+    color: C.goldDim
+  }), /*#__PURE__*/React.createElement("span", null, "목 코수에서 가슴 코수까지, 요크 깊이(단수) 안에서 증가 라운드를 균등 배치하고, 라운드마다 늘릴 코수도 균등 배분합니다. 라글란선·증가선 위치는 디자인에 따라 자유롭게 정하시면 됩니다."))), tab === "yarnweight" && /*#__PURE__*/React.createElement("div", {
+    style: cardStyle
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 14,
+      fontWeight: 600,
+      marginBottom: 14,
+      color: C.gold
+    }
+  }, "실 굵기 환산표"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginBottom: 14
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "내 게이지 (10cm당 스티치)"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: yarnGaugeInput,
+    onChange: e => setYarnGaugeInput(Number(e.target.value) || 0)
+  })), /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: "#0F0F10",
+      borderRadius: 10,
+      padding: 14,
+      marginBottom: 14,
+      border: `1px solid ${C.goldDim}`
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 12,
+      color: C.muted,
+      fontFamily: sans,
+      marginBottom: 4
+    }
+  }, "가장 가까운 굵기"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 18,
+      color: C.gold,
+      fontWeight: 700
+    }
+  }, matchedWeight.name), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 12,
+      color: C.muted,
+      fontFamily: sans,
+      marginTop: 4
+    }
+  }, "추천 바늘 ", matchedWeight.needleMin, "~", matchedWeight.needleMax, "mm")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      flexDirection: "column",
+      gap: 6
+    }
+  }, YARN_WEIGHTS.map(w => /*#__PURE__*/React.createElement("div", {
+    key: w.id,
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      padding: "8px 12px",
+      borderRadius: 8,
+      background: w.id === matchedWeight.id ? "#1B1B1D" : "#0F0F10",
+      border: w.id === matchedWeight.id ? `1px solid ${C.gold}` : "1px solid transparent"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 12,
+      fontFamily: sans,
+      color: w.id === matchedWeight.id ? C.gold : C.cream
+    }
+  }, w.name), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 11,
+      fontFamily: sans,
+      color: C.muted
+    }
+  }, w.stMin, "~", w.stMax, "코 · ", w.needleMin, "~", w.needleMax, "mm")))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 14,
+      fontSize: 12,
+      color: C.muted,
+      display: "flex",
+      gap: 8,
+      fontFamily: sans,
+      lineHeight: 1.6
+    }
+  }, /*#__PURE__*/React.createElement(Icon.Info, {
+    color: C.goldDim
+  }), /*#__PURE__*/React.createElement("span", null, "Craft Yarn Council 표준 실 굵기 분류(0~8호)를 기준으로 합니다. 실제 실에 따라 차이가 있을 수 있어요."))), tab === "yarnusage" && /*#__PURE__*/React.createElement("div", {
+    style: cardStyle
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 14,
+      fontWeight: 600,
+      marginBottom: 14,
+      color: C.gold
+    }
+  }, "실 사용량 계산"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 12,
+      color: C.muted,
+      fontFamily: sans,
+      marginBottom: 10
+    }
+  }, "① 게이지 스와치 정보"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "grid",
+      gridTemplateColumns: "1fr 1fr 1fr 1fr",
+      gap: 8,
+      marginBottom: 16
+    }
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "가로(cm)"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: swatchWCm,
+    onChange: e => setSwatchWCm(Number(e.target.value) || 0)
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "세로(cm)"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: swatchHCm,
+    onChange: e => setSwatchHCm(Number(e.target.value) || 0)
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "사용g"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: swatchGrams,
+    onChange: e => setSwatchGrams(Number(e.target.value) || 0)
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "사용m"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: swatchMeters,
+    onChange: e => setSwatchMeters(Number(e.target.value) || 0)
+  }))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 12,
+      color: C.muted,
+      fontFamily: sans,
+      marginBottom: 10
+    }
+  }, "② 전체 작품 면적 (앞+뒤+소매 등 합산, cm²)"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "grid",
+      gridTemplateColumns: "1fr 1fr",
+      gap: 8
+    }
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "총 면적(cm²)"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: totalAreaCm2,
+    onChange: e => setTotalAreaCm2(Number(e.target.value) || 0)
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "여유분(%)"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: bufferPct,
+    onChange: e => setBufferPct(Number(e.target.value) || 0)
+  }))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 16,
+      paddingTop: 14,
+      borderTop: `1px solid ${C.cardBorder}`,
+      display: "flex",
+      flexDirection: "column",
+      gap: 8
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "10px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      color: C.muted,
+      fontFamily: sans
+    }
+  }, "필요 실 길이 (여유분 포함)"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.gold,
+      fontWeight: 700
+    }
+  }, yarnUsage.neededMeters.toFixed(0), "m")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "10px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      color: C.muted,
+      fontFamily: sans
+    }
+  }, "필요 실 무게 (여유분 포함)"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.gold,
+      fontWeight: 700
+    }
+  }, yarnUsage.neededGrams.toFixed(0), "g"))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 14,
+      fontSize: 12,
+      color: C.muted,
+      display: "flex",
+      gap: 8,
+      fontFamily: sans,
+      lineHeight: 1.6
+    }
+  }, /*#__PURE__*/React.createElement(Icon.Info, {
+    color: C.goldDim
+  }), /*#__PURE__*/React.createElement("span", null, "스와치에서 쓴 실의 면적당 비율을 전체 작품 면적에 그대로 적용하는 비례식입니다. 면적은 앞판+뒤판+소매 등을 대략 가로×세로로 합산해 입력하세요."))), tab === "sweater" && /*#__PURE__*/React.createElement("div", {
+    style: cardStyle
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 14,
+      fontWeight: 600,
+      marginBottom: 14,
+      color: C.red
+    }
+  }, "스웨터 종합 산출 (이즈 포함)"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginBottom: 14
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "여유량(이즈)"), /*#__PURE__*/React.createElement("select", {
+    style: inputStyle,
+    value: easeType,
+    onChange: e => setEaseType(e.target.value)
+  }, /*#__PURE__*/React.createElement("option", {
+    value: "fitted"
+  }, "핏티드 (+5cm)"), /*#__PURE__*/React.createElement("option", {
+    value: "relaxed"
+  }, "릴렉스드 (+8cm)"), /*#__PURE__*/React.createElement("option", {
+    value: "oversized"
+  }, "오버사이즈 (+16cm)"))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "grid",
+      gridTemplateColumns: "1fr 1fr",
       gap: 10
     }
-  }, CLASS_INVITE_LINES.map((line, i) => /*#__PURE__*/React.createElement("p", {
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "가슴둘레(cm)"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: swChestCm,
+    onChange: e => setSwChestCm(Number(e.target.value) || 0)
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "기장(cm)"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: swLengthCm,
+    onChange: e => setSwLengthCm(Number(e.target.value) || 0)
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "어깨너비(cm)"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: swShoulderCm,
+    onChange: e => setSwShoulderCm(Number(e.target.value) || 0)
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "진동깊이(cm)"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: swArmholeCm,
+    onChange: e => setSwArmholeCm(Number(e.target.value) || 0)
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "소매길이(cm)"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: swSleeveCm,
+    onChange: e => setSwSleeveCm(Number(e.target.value) || 0)
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "커프(cm)"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: swCuffCm,
+    onChange: e => setSwCuffCm(Number(e.target.value) || 0)
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "위팔둘레(cm)"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: swUpperArmCm,
+    onChange: e => setSwUpperArmCm(Number(e.target.value) || 0)
+  }))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 16,
+      paddingTop: 14,
+      borderTop: `1px solid ${C.cardBorder}`,
+      display: "flex",
+      flexDirection: "column",
+      gap: 8
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 12,
+      color: C.muted,
+      fontFamily: sans
+    }
+  }, "이즈 적용 가슴둘레: ", sweater.chestWithEase, "cm"), [["몸판 전체 코수 (원통)", sweater.bodySt + "코"], ["몸판 코수 (앞/뒤 절반, 평면)", sweater.halfChestSt + "코"], ["기장 단수", sweater.lengthRow + "단"], ["어깨 코수", sweater.shoulderSt + "코"], ["진동 단수", sweater.armholeRow + "단"], ["소매 단수", sweater.sleeveRow + "단"], ["커프 코수", sweater.cuffSt + "코"], ["위팔 코수", sweater.upperArmSt + "코"]].map(([label, val], i) => /*#__PURE__*/React.createElement("div", {
     key: i,
     style: {
-      margin: 0,
-      fontFamily: sans,
-      lineHeight: 1.6,
-      fontSize: 12 + i * 1.5,
-      color: i === CLASS_INVITE_LINES.length - 1 ? C.gold : C.cream,
-      fontWeight: i === CLASS_INVITE_LINES.length - 1 ? 700 : 400,
-      opacity: 0.55 + i * 0.15
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "10px 12px"
     }
-  }, line))), /*#__PURE__*/React.createElement("a", {
-    href: CLASS_ROOM_URL,
-    target: "_blank",
-    rel: "noopener noreferrer",
+  }, /*#__PURE__*/React.createElement("span", {
     style: {
-      display: "block",
-      marginTop: 16,
-      textAlign: "center",
-      textDecoration: "none",
-      background: C.red,
-      color: C.cream,
-      borderRadius: 10,
-      padding: "12px 0",
-      fontSize: 14,
-      fontWeight: 700,
-      letterSpacing: "0.02em"
+      fontSize: 13,
+      color: C.muted,
+      fontFamily: sans
     }
-  }, "분해 3기법 클래스 룸으로 →")), /*#__PURE__*/React.createElement(VLoopRow, {
+  }, label), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.red,
+      fontWeight: 700
+    }
+  }, val)))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 14,
+      fontSize: 12,
+      color: C.muted,
+      display: "flex",
+      gap: 8,
+      fontFamily: sans,
+      lineHeight: 1.6
+    }
+  }, /*#__PURE__*/React.createElement(Icon.Info, {
+    color: C.redDim
+  }), /*#__PURE__*/React.createElement("span", null, "소매·어깨 증감 분배는 \"균등 증감\" 탭, 진동·목 곡선은 \"사선·숏로우\" 탭과 함께 쓰시면 전체 도식이 완성돼요."))), tab === "sock" && /*#__PURE__*/React.createElement("div", {
+    style: cardStyle
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 14,
+      fontWeight: 600,
+      marginBottom: 14,
+      color: C.red
+    }
+  }, "양말 계산기"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "grid",
+      gridTemplateColumns: "1fr 1fr",
+      gap: 10
+    }
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "발 길이(cm)"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: footLengthCm,
+    onChange: e => setFootLengthCm(Number(e.target.value) || 0)
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "발볼 둘레(cm)"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: footCircCm,
+    onChange: e => setFootCircCm(Number(e.target.value) || 0)
+  }))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 16,
+      paddingTop: 14,
+      borderTop: `1px solid ${C.cardBorder}`,
+      display: "flex",
+      flexDirection: "column",
+      gap: 8
+    }
+  }, [["전체 코수 (4의 배수 보정)", sock.coSt + "코"], ["힐 플랩 코수", sock.heelFlapSt + "코"], ["힐턴 턴 횟수", sock.heelTurns + "회"], ["발목~힐까지 약식 단수", sock.legRow + "단"], ["토우 감소 라운드 수", sock.toeDecRounds + "회"], ["토우 마지막 남기는 코수", sock.toeRemainSt + "코"]].map(([label, val], i) => /*#__PURE__*/React.createElement("div", {
+    key: i,
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "10px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      color: C.muted,
+      fontFamily: sans
+    }
+  }, label), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.red,
+      fontWeight: 700
+    }
+  }, val)))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 14,
+      fontSize: 12,
+      color: C.muted,
+      display: "flex",
+      gap: 8,
+      fontFamily: sans,
+      lineHeight: 1.6
+    }
+  }, /*#__PURE__*/React.createElement(Icon.Info, {
+    color: C.redDim
+  }), /*#__PURE__*/React.createElement("span", null, "힐턴은 표준 힐 플랩(절반 코수) 방식, 토우는 매 2라운드마다 8코씩 줄이는 표준 방식 기준 약식 계산입니다. 실제 패턴북 공식과 약간 다를 수 있어요."))), tab === "sleeve" && /*#__PURE__*/React.createElement("div", {
+    style: cardStyle
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 14,
+      fontWeight: 600,
+      marginBottom: 14,
+      color: C.gold
+    }
+  }, "소매 계산기"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "grid",
+      gridTemplateColumns: "1fr 1fr 1fr",
+      gap: 10
+    }
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "커프 둘레(cm)"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: cuffCircCm,
+    onChange: e => setCuffCircCm(Number(e.target.value) || 0)
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "위팔 둘레(cm)"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: upperArmCircCm,
+    onChange: e => setUpperArmCircCm(Number(e.target.value) || 0)
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "소매 길이(cm)"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: sleeveLenCm,
+    onChange: e => setSleeveLenCm(Number(e.target.value) || 0)
+  }))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 16,
+      paddingTop: 14,
+      borderTop: `1px solid ${C.cardBorder}`,
+      display: "flex",
+      flexDirection: "column",
+      gap: 8
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "10px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      color: C.muted,
+      fontFamily: sans
+    }
+  }, "커프 코수"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.gold,
+      fontWeight: 700
+    }
+  }, sleeve.cuffSt, "코")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "10px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      color: C.muted,
+      fontFamily: sans
+    }
+  }, "위팔 코수"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.gold,
+      fontWeight: 700
+    }
+  }, sleeve.upperSt, "코")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "10px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      color: C.muted,
+      fontFamily: sans
+    }
+  }, "전체 단수"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.cream,
+      fontWeight: 700
+    }
+  }, sleeve.totalRows, "단")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "10px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      color: C.muted,
+      fontFamily: sans
+    }
+  }, "양쪽 합산 총 증가코"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.red,
+      fontWeight: 700
+    }
+  }, "+", sleeve.totalInc, "코")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 13,
+      color: C.muted,
+      fontFamily: sans,
+      marginTop: 6
+    }
+  }, "증가 이벤트(", sleeve.incEvents, "회, 양쪽 각 1코씩) 배치:"), sleeve.spacing.shortCount > 0 && /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "8px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      fontFamily: sans
+    }
+  }, "매 ", sleeve.spacing.base, "단마다"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.red,
+      fontWeight: 700
+    }
+  }, sleeve.spacing.shortCount, "회")), sleeve.spacing.longCount > 0 && /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "8px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      fontFamily: sans
+    }
+  }, "매 ", sleeve.spacing.base + 1, "단마다"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.red,
+      fontWeight: 700
+    }
+  }, sleeve.spacing.longCount, "회"))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 14,
+      fontSize: 12,
+      color: C.muted,
+      display: "flex",
+      gap: 8,
+      fontFamily: sans,
+      lineHeight: 1.6
+    }
+  }, /*#__PURE__*/React.createElement(Icon.Info, {
+    color: C.goldDim
+  }), /*#__PURE__*/React.createElement("span", null, "커프에서 위팔까지 양쪽에서 1코씩 동시에 늘리는 표준 소매 증가 방식입니다. 균등 증감 탭과 같은 원리를 소매 전용으로 정리했어요."))), tab === "punchcard" && /*#__PURE__*/React.createElement("div", {
+    style: cardStyle
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 14,
+      fontWeight: 600,
+      marginBottom: 14,
+      color: C.gold
+    }
+  }, "펀치카드 생성기"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      gap: 8,
+      marginBottom: 14
+    }
+  }, /*#__PURE__*/React.createElement("button", {
+    onClick: () => resizePcGrid(12, pcHeight),
+    style: {
+      flex: 1,
+      padding: "8px 0",
+      borderRadius: 8,
+      border: `1px solid ${pcWidth === 12 ? C.gold : C.cardBorder}`,
+      background: "none",
+      color: pcWidth === 12 ? C.gold : C.muted,
+      fontSize: 12,
+      cursor: "pointer"
+    }
+  }, "12코"), /*#__PURE__*/React.createElement("button", {
+    onClick: () => resizePcGrid(24, pcHeight),
+    style: {
+      flex: 1,
+      padding: "8px 0",
+      borderRadius: 8,
+      border: `1px solid ${pcWidth === 24 ? C.gold : C.cardBorder}`,
+      background: "none",
+      color: pcWidth === 24 ? C.gold : C.muted,
+      fontSize: 12,
+      cursor: "pointer"
+    }
+  }, "24코"), /*#__PURE__*/React.createElement("button", {
+    onClick: clearPcGrid,
+    style: {
+      flex: 1,
+      padding: "8px 0",
+      borderRadius: 8,
+      border: `1px solid ${C.cardBorder}`,
+      background: "none",
+      color: C.danger,
+      fontSize: 12,
+      cursor: "pointer"
+    }
+  }, "전체 지우기")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      overflowX: "auto",
+      background: "#0F0F10",
+      borderRadius: 10,
+      padding: 8
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "inline-block"
+    }
+  }, pcGrid.map((row, r) => /*#__PURE__*/React.createElement("div", {
+    key: r,
+    style: {
+      display: "flex"
+    }
+  }, row.map((cell, c) => /*#__PURE__*/React.createElement("div", {
+    key: c,
+    onClick: () => togglePcCell(r, c),
+    style: {
+      width: 14,
+      height: 14,
+      margin: 1,
+      borderRadius: 2,
+      cursor: "pointer",
+      background: cell ? C.gold : "#1B1B1D",
+      border: `1px solid ${cell ? C.goldDim : C.cardBorder}`
+    }
+  })))))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 14,
+      fontSize: 12,
+      color: C.muted,
+      display: "flex",
+      gap: 8,
+      fontFamily: sans,
+      lineHeight: 1.6
+    }
+  }, /*#__PURE__*/React.createElement(Icon.Info, {
+    color: C.goldDim
+  }), /*#__PURE__*/React.createElement("span", null, "칸을 눌러 펀치(구멍) 위치를 켜고 끄세요. 가정용 편기 표준 펀치카드 폭(12코/24코) 기준입니다. 골드 칸 = 펀치(구멍) 위치예요."))), tab === "pocket" && /*#__PURE__*/React.createElement("div", {
+    style: cardStyle
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 14,
+      fontWeight: 600,
+      marginBottom: 14,
+      color: C.red
+    }
+  }, "포켓 계산기"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "grid",
+      gridTemplateColumns: "1fr 1fr 1fr",
+      gap: 10
+    }
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "포켓 너비(cm)"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: pocketWCm,
+    onChange: e => setPocketWCm(Number(e.target.value) || 0)
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "포켓 깊이(cm)"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: pocketDCm,
+    onChange: e => setPocketDCm(Number(e.target.value) || 0)
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "밑단에서(cm)"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: pocketFromHemCm,
+    onChange: e => setPocketFromHemCm(Number(e.target.value) || 0)
+  }))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 16,
+      paddingTop: 14,
+      borderTop: `1px solid ${C.cardBorder}`,
+      display: "flex",
+      flexDirection: "column",
+      gap: 8
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "10px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      color: C.muted,
+      fontFamily: sans
+    }
+  }, "포켓 입구 코수"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.red,
+      fontWeight: 700
+    }
+  }, pocket.widthSt, "코")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "10px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      color: C.muted,
+      fontFamily: sans
+    }
+  }, "포켓 깊이 단수"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.red,
+      fontWeight: 700
+    }
+  }, pocket.depthRow, "단")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "10px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      color: C.muted,
+      fontFamily: sans
+    }
+  }, "밑단에서 시작 단수"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.cream,
+      fontWeight: 700
+    }
+  }, pocket.fromHemRow, "단"))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 14,
+      fontSize: 12,
+      color: C.muted,
+      display: "flex",
+      gap: 8,
+      fontFamily: sans,
+      lineHeight: 1.6
+    }
+  }, /*#__PURE__*/React.createElement(Icon.Info, {
+    color: C.redDim
+  }), /*#__PURE__*/React.createElement("span", null, "인셋(안주머니) 포켓 기준 약식 산출입니다. 패치(겉주머니) 포켓은 포켓 입구 코수와 포켓 깊이 단수를 그대로 별도 조각 사이즈로 쓰시면 돼요."))), tab === "needlesize" && /*#__PURE__*/React.createElement("div", {
+    style: cardStyle
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 14,
+      fontWeight: 600,
+      marginBottom: 14,
+      color: C.red
+    }
+  }, "바늘 사이즈 환산표"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginBottom: 14
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "mm 입력"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    step: "0.25",
+    value: needleMmInput,
+    onChange: e => setNeedleMmInput(Number(e.target.value) || 0)
+  })), /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: "#0F0F10",
+      borderRadius: 10,
+      padding: 14,
+      marginBottom: 14,
+      border: `1px solid ${C.redDim}`
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-around",
+      textAlign: "center"
+    }
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 11,
+      color: C.muted,
+      fontFamily: sans
+    }
+  }, "mm"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 18,
+      color: C.cream,
+      fontWeight: 700
+    }
+  }, matchedNeedle.mm)), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 11,
+      color: C.muted,
+      fontFamily: sans
+    }
+  }, "US"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 18,
+      color: C.red,
+      fontWeight: 700
+    }
+  }, matchedNeedle.us)), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 11,
+      color: C.muted,
+      fontFamily: sans
+    }
+  }, "UK/CA"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 18,
+      color: C.gold,
+      fontWeight: 700
+    }
+  }, matchedNeedle.uk)))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      flexDirection: "column",
+      gap: 4,
+      maxHeight: 240,
+      overflowY: "auto"
+    }
+  }, NEEDLE_SIZES.map((n, i) => /*#__PURE__*/React.createElement("div", {
+    key: i,
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      padding: "6px 12px",
+      borderRadius: 6,
+      background: n.mm === matchedNeedle.mm ? "#1B1B1D" : "transparent",
+      border: n.mm === matchedNeedle.mm ? `1px solid ${C.red}` : "1px solid transparent",
+      fontSize: 12,
+      fontFamily: sans,
+      color: n.mm === matchedNeedle.mm ? C.cream : C.muted
+    }
+  }, /*#__PURE__*/React.createElement("span", null, n.mm, "mm"), /*#__PURE__*/React.createElement("span", null, "US ", n.us), /*#__PURE__*/React.createElement("span", null, "UK ", n.uk)))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 14,
+      fontSize: 12,
+      color: C.muted,
+      display: "flex",
+      gap: 8,
+      fontFamily: sans,
+      lineHeight: 1.6
+    }
+  }, /*#__PURE__*/React.createElement(Icon.Info, {
+    color: C.redDim
+  }), /*#__PURE__*/React.createElement("span", null, "표준 mm·US·UK/Canada 환산표입니다. 제조사별로 약간의 차이가 있을 수 있어요."))), tab === "neckline" && /*#__PURE__*/React.createElement("div", {
+    style: cardStyle
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 14,
+      fontWeight: 600,
+      marginBottom: 14,
+      color: C.gold
+    }
+  }, "넥라인 계산기"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginBottom: 14
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "넥라인 타입"), /*#__PURE__*/React.createElement("select", {
+    style: inputStyle,
+    value: neckType,
+    onChange: e => setNeckType(e.target.value)
+  }, /*#__PURE__*/React.createElement("option", {
+    value: "crew"
+  }, "크루넥 (라운드)"), /*#__PURE__*/React.createElement("option", {
+    value: "vneck"
+  }, "브이넥"), /*#__PURE__*/React.createElement("option", {
+    value: "scoop"
+  }, "스쿱넥"))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "grid",
+      gridTemplateColumns: "1fr 1fr",
+      gap: 10
+    }
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "넥 폭(cm)"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: neckWidthCm,
+    onChange: e => setNeckWidthCm(Number(e.target.value) || 0)
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "넥 깊이(cm)"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: neckDepthCm,
+    onChange: e => setNeckDepthCm(Number(e.target.value) || 0)
+  }))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 16,
+      paddingTop: 14,
+      borderTop: `1px solid ${C.cardBorder}`,
+      display: "flex",
+      flexDirection: "column",
+      gap: 8
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "10px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      color: C.muted,
+      fontFamily: sans
+    }
+  }, "넥 전체 코수"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.gold,
+      fontWeight: 700
+    }
+  }, neckline.totalSt, "코")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "10px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      color: C.muted,
+      fontFamily: sans
+    }
+  }, "중앙 한번에 막는 코수"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.gold,
+      fontWeight: 700
+    }
+  }, neckline.centerBindOff, "코")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "10px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      color: C.muted,
+      fontFamily: sans
+    }
+  }, "양쪽 각각 줄이는 코수"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.red,
+      fontWeight: 700
+    }
+  }, neckline.sideSt, "코")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "10px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      color: C.muted,
+      fontFamily: sans
+    }
+  }, "줄이는 구간 단수"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.cream,
+      fontWeight: 700
+    }
+  }, neckline.depthRow, "단")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 13,
+      color: C.muted,
+      fontFamily: sans,
+      marginTop: 6
+    }
+  }, "감소 배치:"), neckline.sideSpacing.shortCount > 0 && /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "8px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      fontFamily: sans
+    }
+  }, "매 ", neckline.sideSpacing.base, "단마다"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.red,
+      fontWeight: 700
+    }
+  }, neckline.sideSpacing.shortCount, "회")), neckline.sideSpacing.longCount > 0 && /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "8px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      fontFamily: sans
+    }
+  }, "매 ", neckline.sideSpacing.base + 1, "단마다"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.red,
+      fontWeight: 700
+    }
+  }, neckline.sideSpacing.longCount, "회"))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 14,
+      fontSize: 12,
+      color: C.muted,
+      display: "flex",
+      gap: 8,
+      fontFamily: sans,
+      lineHeight: 1.6
+    }
+  }, /*#__PURE__*/React.createElement(Icon.Info, {
+    color: C.goldDim
+  }), /*#__PURE__*/React.createElement("span", null, "중앙 40%를 한번에 막고, 양쪽 30%씩을 깊이 구간 안에서 균등 감소하는 표준 넥라인 방식입니다. 브이넥은 중앙을 막지 않고 한 번에 가운데를 가르는 방식으로 응용하시면 돼요."))), tab === "raglan" && /*#__PURE__*/React.createElement("div", {
+    style: cardStyle
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 14,
+      fontWeight: 600,
+      marginBottom: 14,
+      color: C.gold
+    }
+  }, "래글란 계산기"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "grid",
+      gridTemplateColumns: "1fr 1fr 1fr",
+      gap: 10
+    }
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "목 코수"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: raglanNeckSt,
+    onChange: e => setRaglanNeckSt(Number(e.target.value) || 0)
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "가슴 코수"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: raglanBustSt,
+    onChange: e => setRaglanBustSt(Number(e.target.value) || 0)
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "진동 깊이(cm)"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: raglanArmholeCm,
+    onChange: e => setRaglanArmholeCm(Number(e.target.value) || 0)
+  }))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 16,
+      paddingTop: 14,
+      borderTop: `1px solid ${C.cardBorder}`,
+      display: "flex",
+      flexDirection: "column",
+      gap: 8
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "10px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      color: C.muted,
+      fontFamily: sans
+    }
+  }, "총 증가 코수"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.gold,
+      fontWeight: 700
+    }
+  }, "+", raglan.totalInc, "코")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "10px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      color: C.muted,
+      fontFamily: sans
+    }
+  }, "증가 라운드 수 (4선×2코=8코씩)"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.gold,
+      fontWeight: 700
+    }
+  }, raglan.incEvents, "회")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "10px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      color: C.muted,
+      fontFamily: sans
+    }
+  }, "전체 진동 단수"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.cream,
+      fontWeight: 700
+    }
+  }, raglan.totalRows, "단")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 13,
+      color: C.muted,
+      fontFamily: sans,
+      marginTop: 6
+    }
+  }, "증가 배치:"), raglan.spacing.shortCount > 0 && /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "8px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      fontFamily: sans
+    }
+  }, "매 ", raglan.spacing.base, "단마다"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.red,
+      fontWeight: 700
+    }
+  }, raglan.spacing.shortCount, "회")), raglan.spacing.longCount > 0 && /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "8px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      fontFamily: sans
+    }
+  }, "매 ", raglan.spacing.base + 1, "단마다"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.red,
+      fontWeight: 700
+    }
+  }, raglan.spacing.longCount, "회")), raglan.leftover !== 0 && /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 12,
+      color: C.muted,
+      fontFamily: sans,
+      marginTop: 4
+    }
+  }, "※ 8코 단위로 안 나뉘는 ", raglan.leftover, "코는 마지막 라운드에서 조정하세요.")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 14,
+      fontSize: 12,
+      color: C.muted,
+      display: "flex",
+      gap: 8,
+      fontFamily: sans,
+      lineHeight: 1.6
+    }
+  }, /*#__PURE__*/React.createElement(Icon.Info, {
+    color: C.goldDim
+  }), /*#__PURE__*/React.createElement("span", null, "탑다운 래글란 표준 방식 — 4개 래글란선에서 매번 2코씩(8코) 증가합니다. 균등 증감 탭과 같은 원리를 래글란 8코 단위로 정리했어요."))), tab === "hat" && /*#__PURE__*/React.createElement("div", {
+    style: cardStyle
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 14,
+      fontWeight: 600,
+      marginBottom: 14,
+      color: C.red
+    }
+  }, "모자 계산기"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "grid",
+      gridTemplateColumns: "1fr 1fr",
+      gap: 10
+    }
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "머리둘레(cm)"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: hatHeadCircCm,
+    onChange: e => setHatHeadCircCm(Number(e.target.value) || 0)
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "전체 길이(cm)"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: hatTotalLenCm,
+    onChange: e => setHatTotalLenCm(Number(e.target.value) || 0)
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "브림 길이(cm)"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: hatBrimLenCm,
+    onChange: e => setHatBrimLenCm(Number(e.target.value) || 0)
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "크라운 감소 지점 수"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: hatDecPoints,
+    onChange: e => setHatDecPoints(Number(e.target.value) || 0)
+  }))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 16,
+      paddingTop: 14,
+      borderTop: `1px solid ${C.cardBorder}`,
+      display: "flex",
+      flexDirection: "column",
+      gap: 8
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "10px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      color: C.muted,
+      fontFamily: sans
+    }
+  }, "전체 코수 (-10% 이즈)"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.red,
+      fontWeight: 700
+    }
+  }, hat.coSt, "코")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "10px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      color: C.muted,
+      fontFamily: sans
+    }
+  }, "브림 단수"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.cream,
+      fontWeight: 700
+    }
+  }, hat.brimRow, "단")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "10px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      color: C.muted,
+      fontFamily: sans
+    }
+  }, "크라운 단수"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.cream,
+      fontWeight: 700
+    }
+  }, hat.crownRows, "단")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "10px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      color: C.muted,
+      fontFamily: sans
+    }
+  }, "감소 라운드 수"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.red,
+      fontWeight: 700
+    }
+  }, hat.decEvents, "회")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 13,
+      color: C.muted,
+      fontFamily: sans,
+      marginTop: 6
+    }
+  }, "감소 배치 (라운드당 ", hat.decPoints, "코씩 감소):"), hat.spacing.shortCount > 0 && /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "8px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      fontFamily: sans
+    }
+  }, "매 ", hat.spacing.base, "단마다"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.gold,
+      fontWeight: 700
+    }
+  }, hat.spacing.shortCount, "회")), hat.spacing.longCount > 0 && /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "8px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      fontFamily: sans
+    }
+  }, "매 ", hat.spacing.base + 1, "단마다"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.gold,
+      fontWeight: 700
+    }
+  }, hat.spacing.longCount, "회"))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 14,
+      fontSize: 12,
+      color: C.muted,
+      display: "flex",
+      gap: 8,
+      fontFamily: sans,
+      lineHeight: 1.6
+    }
+  }, /*#__PURE__*/React.createElement(Icon.Info, {
+    color: C.redDim
+  }), /*#__PURE__*/React.createElement("span", null, "모자는 신축성을 고려해 머리둘레보다 약 10% 적은 코수로 잡는 표준 방식입니다. 크라운은 지정한 감소 지점 수만큼 매 라운드 균등 감소합니다."))), tab === "bottomupyoke" && /*#__PURE__*/React.createElement("div", {
+    style: cardStyle
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 14,
+      fontWeight: 600,
+      marginBottom: 14,
+      color: C.red
+    }
+  }, "보텀업 서큘러 요크 (가슴~목 감소)"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "grid",
+      gridTemplateColumns: "1fr 1fr",
+      gap: 10,
+      marginBottom: 10
+    }
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "가슴 코수(시작)"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: buStartSt,
+    onChange: e => setBuStartSt(Number(e.target.value) || 0)
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "목 코수(목표)"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: buTargetSt,
+    onChange: e => setBuTargetSt(Number(e.target.value) || 0)
+  }))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "grid",
+      gridTemplateColumns: "1fr 1fr",
+      gap: 10
+    }
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "요크 깊이(cm)"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: buDepthCm,
+    onChange: e => setBuDepthCm(Number(e.target.value) || 0)
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "감소 라운드 횟수"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: buDecRounds,
+    onChange: e => setBuDecRounds(Number(e.target.value) || 0)
+  }))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 16,
+      paddingTop: 14,
+      borderTop: `1px solid ${C.cardBorder}`
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      flexDirection: "column",
+      gap: 8
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "10px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      color: C.muted,
+      fontFamily: sans
+    }
+  }, "전체 단수"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.cream,
+      fontWeight: 700
+    }
+  }, bottomUpYoke.totalRounds, "단")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "10px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      color: C.muted,
+      fontFamily: sans
+    }
+  }, "총 감소 코수"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.red,
+      fontWeight: 700
+    }
+  }, "-", bottomUpYoke.totalDecrease, "코"))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 14,
+      fontSize: 13,
+      color: C.muted,
+      fontFamily: sans
+    }
+  }, "① 감소 라운드 배치 (전체 ", bottomUpYoke.totalRounds, "단 안에서 ", bottomUpYoke.decRounds, "회)"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      flexDirection: "column",
+      gap: 6,
+      marginTop: 6
+    }
+  }, bottomUpYoke.roundSpacing.shortCount > 0 && /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "8px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      fontFamily: sans
+    }
+  }, "매 ", bottomUpYoke.roundSpacing.base, "단마다"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.red,
+      fontWeight: 700
+    }
+  }, bottomUpYoke.roundSpacing.shortCount, "회")), bottomUpYoke.roundSpacing.longCount > 0 && /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "8px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      fontFamily: sans
+    }
+  }, "매 ", bottomUpYoke.roundSpacing.base + 1, "단마다"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.red,
+      fontWeight: 700
+    }
+  }, bottomUpYoke.roundSpacing.longCount, "회"))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 14,
+      fontSize: 13,
+      color: C.muted,
+      fontFamily: sans
+    }
+  }, "② 감소 라운드 1회당 줄이는 코수"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      flexDirection: "column",
+      gap: 6,
+      marginTop: 6
+    }
+  }, bottomUpYoke.stitchAmount.shortCount > 0 && /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "8px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      fontFamily: sans
+    }
+  }, bottomUpYoke.stitchAmount.shortCount, "회는"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.gold,
+      fontWeight: 700
+    }
+  }, "-", bottomUpYoke.stitchAmount.base, "코")), bottomUpYoke.stitchAmount.longCount > 0 && /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "8px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      fontFamily: sans
+    }
+  }, bottomUpYoke.stitchAmount.longCount, "회는"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.gold,
+      fontWeight: 700
+    }
+  }, "-", bottomUpYoke.stitchAmount.base + 1, "코")))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 14,
+      fontSize: 12,
+      color: C.muted,
+      display: "flex",
+      gap: 8,
+      fontFamily: sans,
+      lineHeight: 1.6
+    }
+  }, /*#__PURE__*/React.createElement(Icon.Info, {
+    color: C.redDim
+  }), /*#__PURE__*/React.createElement("span", null, "탑다운 요크와 같은 원리를 반대 방향(가슴→목 감소)으로 적용한 표준 보텀업 방식입니다."))), tab === "blocking" && /*#__PURE__*/React.createElement("div", {
+    style: cardStyle
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 14,
+      fontWeight: 600,
+      marginBottom: 14,
+      color: C.gold
+    }
+  }, "블로킹 계산기"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "grid",
+      gridTemplateColumns: "1fr 1fr",
+      gap: 10
+    }
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "블로킹 전 치수(cm)"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: blockPreCm,
+    onChange: e => setBlockPreCm(Number(e.target.value) || 0)
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "늘어나는 비율(%)"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: blockStretchPct,
+    onChange: e => setBlockStretchPct(Number(e.target.value) || 0)
+  }))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 16,
+      paddingTop: 14,
+      borderTop: `1px solid ${C.cardBorder}`
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "10px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      color: C.muted,
+      fontFamily: sans
+    }
+  }, "블로킹 후 예상 치수"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.gold,
+      fontWeight: 700
+    }
+  }, blocking.afterBlock.toFixed(1), "cm"))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 20,
+      paddingTop: 14,
+      borderTop: `1px solid ${C.cardBorder}`
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 13,
+      color: C.muted,
+      fontFamily: sans,
+      marginBottom: 8
+    }
+  }, "반대로 — 완성 목표 치수를 먼저 안다면:"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "원하는 완성 치수(cm)"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: blockTargetCm,
+    onChange: e => setBlockTargetCm(Number(e.target.value) || 0)
+  })), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "10px 12px",
+      marginTop: 10
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      color: C.muted,
+      fontFamily: sans
+    }
+  }, "블로킹 전 떠야 할 치수"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.red,
+      fontWeight: 700
+    }
+  }, blocking.neededPreBlock.toFixed(1), "cm"))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 14,
+      fontSize: 12,
+      color: C.muted,
+      display: "flex",
+      gap: 8,
+      fontFamily: sans,
+      lineHeight: 1.6
+    }
+  }, /*#__PURE__*/React.createElement(Icon.Info, {
+    color: C.goldDim
+  }), /*#__PURE__*/React.createElement("span", null, "섬유·실에 따라 블로킹 시 늘어나는 비율이 다릅니다. 보통 울/면 5~10%, 레이스 패턴은 15%까지도 늘어날 수 있어요. 직접 스와치를 블로킹해서 비율을 측정하는 게 가장 정확해요."))), tab === "buttonhole" && /*#__PURE__*/React.createElement("div", {
+    style: cardStyle
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 14,
+      fontWeight: 600,
+      marginBottom: 14,
+      color: C.gold
+    }
+  }, "단춧구멍 간격 계산기"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "grid",
+      gridTemplateColumns: "1fr 1fr 1fr",
+      gap: 10
+    }
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "밴드 길이(cm)"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: bandLenCm,
+    onChange: e => setBandLenCm(Number(e.target.value) || 0)
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "단추 개수"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: buttonCount,
+    onChange: e => setButtonCount(Number(e.target.value) || 0)
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "양끝 여유(cm)"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: edgeMarginCm,
+    onChange: e => setEdgeMarginCm(Number(e.target.value) || 0)
+  }))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 16,
+      paddingTop: 14,
+      borderTop: `1px solid ${C.cardBorder}`,
+      display: "flex",
+      flexDirection: "column",
+      gap: 8
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "10px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      color: C.muted,
+      fontFamily: sans
+    }
+  }, "밴드 전체 단수"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.cream,
+      fontWeight: 700
+    }
+  }, buttonhole.bandRows, "단")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "10px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      color: C.muted,
+      fontFamily: sans
+    }
+  }, "첫/끝 단추 위치 여유"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.cream,
+      fontWeight: 700
+    }
+  }, buttonhole.marginRows, "단")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 13,
+      color: C.muted,
+      fontFamily: sans,
+      marginTop: 6
+    }
+  }, "단추 사이 간격 (", buttonhole.count, "개, ", buttonhole.count - 1, "구간):"), buttonhole.spacing.shortCount > 0 && /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "8px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      fontFamily: sans
+    }
+  }, buttonhole.spacing.shortCount, "구간은"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.gold,
+      fontWeight: 700
+    }
+  }, buttonhole.spacing.base, "단")), buttonhole.spacing.longCount > 0 && /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "8px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      fontFamily: sans
+    }
+  }, buttonhole.spacing.longCount, "구간은"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.gold,
+      fontWeight: 700
+    }
+  }, buttonhole.spacing.base + 1, "단"))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 14,
+      fontSize: 12,
+      color: C.muted,
+      display: "flex",
+      gap: 8,
+      fontFamily: sans,
+      lineHeight: 1.6
+    }
+  }, /*#__PURE__*/React.createElement(Icon.Info, {
+    color: C.goldDim
+  }), /*#__PURE__*/React.createElement("span", null, "양끝 여유를 제외한 구간을 단추 개수-1 만큼 균등 분배합니다. 첫 단추는 여유 단수 지점에서 시작하면 돼요."))), tab === "yarncost" && /*#__PURE__*/React.createElement("div", {
+    style: cardStyle
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 14,
+      fontWeight: 600,
+      marginBottom: 14,
+      color: C.red
+    }
+  }, "실 비용 계산기"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "grid",
+      gridTemplateColumns: "1fr 1fr 1fr",
+      gap: 10
+    }
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "필요한 실(g)"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: costNeededG,
+    onChange: e => setCostNeededG(Number(e.target.value) || 0)
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "한 볼 무게(g)"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: costBallG,
+    onChange: e => setCostBallG(Number(e.target.value) || 0)
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "한 볼 가격(원)"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: costPerBall,
+    onChange: e => setCostPerBall(Number(e.target.value) || 0)
+  }))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 16,
+      paddingTop: 14,
+      borderTop: `1px solid ${C.cardBorder}`,
+      display: "flex",
+      flexDirection: "column",
+      gap: 8
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "10px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      color: C.muted,
+      fontFamily: sans
+    }
+  }, "필요한 볼 수"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.red,
+      fontWeight: 700
+    }
+  }, yarnCost.ballsNeeded, "볼")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "10px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      color: C.muted,
+      fontFamily: sans
+    }
+  }, "총 예상 비용"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.gold,
+      fontWeight: 700
+    }
+  }, yarnCost.totalCost.toLocaleString(), "원"))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 14,
+      fontSize: 12,
+      color: C.muted,
+      display: "flex",
+      gap: 8,
+      fontFamily: sans,
+      lineHeight: 1.6
+    }
+  }, /*#__PURE__*/React.createElement(Icon.Info, {
+    color: C.redDim
+  }), /*#__PURE__*/React.createElement("span", null, "\"실 사용량\" 탭에서 나온 필요 g을 그대로 가져와 입력하시면 한 번에 이어서 쓸 수 있어요."))), tab === "speedestimate" && /*#__PURE__*/React.createElement("div", {
+    style: cardStyle
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 14,
+      fontWeight: 600,
+      marginBottom: 14,
+      color: C.red
+    }
+  }, "뜨기 속도 / 예상 시간"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "grid",
+      gridTemplateColumns: "1fr 1fr 1fr",
+      gap: 10
+    }
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "분당 뜨는 코수"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: speedStPerMin,
+    onChange: e => setSpeedStPerMin(Number(e.target.value) || 0)
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "전체 코수(추정)"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: speedTotalSt,
+    onChange: e => setSpeedTotalSt(Number(e.target.value) || 0)
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: labelStyle
+  }, "하루 작업(분)"), /*#__PURE__*/React.createElement("input", {
+    style: inputStyle,
+    type: "number",
+    value: speedMinPerDay,
+    onChange: e => setSpeedMinPerDay(Number(e.target.value) || 0)
+  }))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 16,
+      paddingTop: 14,
+      borderTop: `1px solid ${C.cardBorder}`,
+      display: "flex",
+      flexDirection: "column",
+      gap: 8
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "10px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      color: C.muted,
+      fontFamily: sans
+    }
+  }, "총 예상 작업 시간"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.gold,
+      fontWeight: 700
+    }
+  }, speedEstimate.totalHours.toFixed(1), "시간")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      background: "#0F0F10",
+      borderRadius: 8,
+      padding: "10px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      color: C.muted,
+      fontFamily: sans
+    }
+  }, "하루 작업 기준 예상 일수"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.red,
+      fontWeight: 700
+    }
+  }, speedEstimate.days, "일"))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 14,
+      fontSize: 12,
+      color: C.muted,
+      display: "flex",
+      gap: 8,
+      fontFamily: sans,
+      lineHeight: 1.6
+    }
+  }, /*#__PURE__*/React.createElement(Icon.Info, {
+    color: C.redDim
+  }), /*#__PURE__*/React.createElement("span", null, "전체 코수는 (가로 코수 × 세로 단수)를 부위별로 합산해 추정하시면 돼요. 분당 코수는 평소 작업 속도를 스와치 뜨면서 직접 재보시는 게 가장 정확해요."))), /*#__PURE__*/React.createElement(VLoopRow, {
     count: 13,
     opacity: 0.14,
     color: C.red
-  }), /*#__PURE__*/React.createElement("div", {
-    style: {
-      textAlign: "center",
-      fontSize: 11,
-      color: C.goldDim,
-      marginTop: 6
-    }
-  }, "ALL THAT KNITTING · Emotion Knit Universe")));
+  })));
 }
 
   ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(KnitCalculatorSuite));
